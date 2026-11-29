@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420">
   <defs>
     <clipPath id="glyphs">
-      <text x="400" y="248" text-anchor="middle" font-family="B612 Mono, monospace" font-size="62" font-weight="bold" letter-spacing="4">CONTROLLED</text>
+      <text x="400" y="248" text-anchor="middle" font-family="Ioskeley Mono, monospace" font-size="62" font-weight="bold" letter-spacing="4">CONTROLLED</text>
     </clipPath>
   </defs>
   <rect width="800" height="420" fill="#282828"/>
-  <text x="400" y="248" text-anchor="middle" font-family="B612 Mono, monospace" font-size="62" font-weight="bold" letter-spacing="4" fill="#ebdbb2">CONTROLLED</text>
+  <text x="400" y="248" text-anchor="middle" font-family="Ioskeley Mono, monospace" font-size="62" font-weight="bold" letter-spacing="4" fill="#ebdbb2">CONTROLLED</text>
   <g clip-path="url(#glyphs)" fill="none" stroke-width="1.1">
     <path d="M-20 10 C 150 -16 300 36 450 10 S 700 -8 820 22" stroke="#3c3836"/>
     <path d="M-20 28 C 150 2 300 54 450 28 S 700 10 820 40" stroke="#3c3836"/>

@@ -1,7 +1,7 @@
 # CTD: Typography Specification
 
-**Status:** v1.1, settled
-**Version:** 1.1
+**Status:** v1.2, settled
+**Version:** 1.2
 **Scope:** type roles, stacks, type scale, treatments, measures, delivery
 
 Type is a controlled vocabulary of two fixed roles plus one optional third. A
@@ -23,12 +23,12 @@ within a single function, and weights in the prose role are restricted to two.
 
 ## 2. Role 1: Structural (monospace)
 
-**Family:** B612 Mono.
+**Family:** Ioskeley Mono.
 
 **Stack (verbatim):**
 
 ```
-"B612 Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace
+"Ioskeley Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace
 ```
 
 **Used for:** all structural labels, navigation, headers, metadata, tables,

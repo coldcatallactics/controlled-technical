@@ -92,7 +92,7 @@
   /* ------------------------------------------------------------------------
    * Type: two fixed roles plus the optional content role
    * ------------------------------------------------------------------------ */
-  --ct-font-mono: "B612 Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --ct-font-mono: "Ioskeley Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --ct-font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
   --ct-font-serif: "Literata", serif;
 

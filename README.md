@@ -14,8 +14,8 @@ my own personal vision.
 
 ---
 
-**Status:** v1.1, settled
-**Version:** 1.1
+**Status:** v1.2, settled
+**Version:** 1.2
 **Scope:** complete design system specification (philosophy, tokens,
 components, recognition)
 **Palette:** gruvbox (MIT/X11); see [ATTRIBUTION.md](ATTRIBUTION.md).

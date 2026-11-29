@@ -2,7 +2,7 @@
   <defs>
     <mask id="cut">
       <rect width="800" height="420" fill="white"/>
-      <text x="400" y="248" text-anchor="middle" font-family="B612 Mono, monospace" font-size="62" font-weight="bold" letter-spacing="4" fill="black">TECHNICAL</text>
+      <text x="400" y="248" text-anchor="middle" font-family="Ioskeley Mono, monospace" font-size="62" font-weight="bold" letter-spacing="4" fill="black">TECHNICAL</text>
     </mask>
   </defs>
   <rect width="800" height="420" fill="#282828"/>
