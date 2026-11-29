@@ -92,9 +92,9 @@
   /* ------------------------------------------------------------------------
    * Type: two fixed roles plus the optional content role
    * ------------------------------------------------------------------------ */
-  --ct-font-mono: "Hack Nerd Font", "Hack", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --ct-font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --ct-font-serif: "Libertinus Serif", serif;
+  --ct-font-mono: "B612 Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --ct-font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --ct-font-serif: "Literata", serif;
 
   --ct-font-size-label: 11px;    /* labels, shortcuts, tooltips */
   --ct-font-size-chrome: 12px;   /* dense chrome (10-12.5px) */

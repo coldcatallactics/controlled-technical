@@ -1,13 +1,13 @@
 # CTD: Typography Specification
 
-**Status:** v1.0, settled
-**Version:** 1.0
+**Status:** v1.1, settled
+**Version:** 1.1
 **Scope:** type roles, stacks, type scale, treatments, measures, delivery
 
 Type is a controlled vocabulary of two fixed roles plus one optional third. A
 monospace role carries all structure; a sans role carries prose; an optional
-serif role carries long-form content surfaces. Roles are never mixed within a
-single function, and weights in the prose role are restricted to two.
+serif role carries academic-style papers and essays. Roles are never mixed
+within a single function, and weights in the prose role are restricted to two.
 
 ---
 
@@ -17,18 +17,18 @@ single function, and weights in the prose role are restricted to two.
 | --- | --- | --- | --- |
 | 1: Structural | monospace | fixed, required | labels, navigation, headers, metadata, tables, captions, buttons, status values, machine/browser chrome |
 | 2: Prose | sans | fixed, required | body prose, headings |
-| 3: Content | serif | optional | long-form typeset content surfaces |
+| 3: Content | serif | optional | academic-style papers and essays |
 
 ---
 
 ## 2. Role 1: Structural (monospace)
 
-**Family:** Hack; the Nerd Font variant where icon glyphs are needed.
+**Family:** B612 Mono.
 
 **Stack (verbatim):**
 
 ```
-"Hack Nerd Font", "Hack", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace
+"B612 Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace
 ```
 
 **Used for:** all structural labels, navigation, headers, metadata, tables,
@@ -66,12 +66,12 @@ application-defined.
 
 ## 3. Role 2: Prose (sans)
 
-**Family:** Inter.
+**Family:** IBM Plex Sans.
 
 **Stack (verbatim):**
 
 ```
-"Inter", system-ui, -apple-system, sans-serif
+"IBM Plex Sans", system-ui, -apple-system, sans-serif
 ```
 
 | Property | Value |
@@ -98,10 +98,25 @@ No intermediate or bold-black weights are permitted in the prose role.
 
 ## 4. Role 3: Content (optional serif)
 
-**Family:** Libertinus Serif.
+**Family:** Literata.
 
-Reserved for long-form typeset content surfaces. It is optional and is not
-used for interface chrome, labels, or ordinary prose panels.
+**Stack (verbatim):**
+
+```
+"Literata", serif
+```
+
+Reserved for **academic-style papers and essays**: typeset reading surfaces
+where the content is a scholarly paper or long-form essay.
+
+Use it for continuous reading of an academic paper or essay. Do not use it for
+interface chrome, labels, buttons, navigation, ordinary prose panels, technical
+reports, white papers, business documents, product documentation, or general
+long-form articles; those remain in the sans and structural roles.
+
+Length alone does not promote prose to content. The surface must be an
+academic-style paper or essay. The role is optional and should read as a
+rendered document, not as a second UI font.
 
 ---
 
@@ -130,7 +145,10 @@ To read as CTD, a surface uses type as described below.
 - Prose weights are restricted to 400 and 700.
 - Numeric readouts use fixed-width / tabular figures so values do not jitter.
 - Overflowing values use single-ellipsis truncation.
-- The serif role is optional and limited to long-form content surfaces.
+- The serif role is optional and limited to academic-style papers and essays.
+  Interface prose, technical reports, white papers, business documents,
+  product documentation, and general long-form articles stay in the sans and
+  structural roles.
 
 ### Typical practice
 
@@ -170,6 +188,7 @@ To read as CTD, a surface uses type as described below.
 
 - keep all structure in the monospace role
 - keep all prose in the sans role at 400/700 only
+- keep the serif to academic-style papers and essays
 - use uppercase, tracked structural labels
 - use tabular numerals and single-ellipsis truncation for data
 
@@ -177,6 +196,8 @@ To read as CTD, a surface uses type as described below.
 
 - set body copy in the structural face
 - introduce intermediate or black prose weights
+- use the serif for technical reports, white papers, business documents, or
+  general long-form articles
 - allow numeric readouts to jitter with proportional figures
 - rely on a remote font host at runtime
 

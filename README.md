@@ -14,8 +14,8 @@ my own personal vision.
 
 ---
 
-**Status:** v1.0, settled
-**Version:** 1.0
+**Status:** v1.1, settled
+**Version:** 1.1
 **Scope:** complete design system specification (philosophy, tokens,
 components, recognition)
 **Palette:** gruvbox (MIT/X11); see [ATTRIBUTION.md](ATTRIBUTION.md).
@@ -98,7 +98,7 @@ inactive tabs stay dark.*
 | `spec/00-philosophy.md` | Foundation: Overlay and Substrate premise, core statement, layer flow, four corollaries, normative contrast budget, and scope. |
 | `spec/01-overview.md` | Character, controlled-vocabulary metaphor, goals and non-goals. |
 | `spec/02-color.md` | Palette, semantic color roles, and the controlled color contract (state-only color; two-layer focus, not a focus hue). |
-| `spec/03-typography.md` | The two fixed type roles (plus the optional content role), stacks, sizes, weights, and measures. |
+| `spec/03-typography.md` | The two fixed type roles, the optional content role for academic-style papers and essays, stacks, sizes, weights, and measures. |
 | `spec/04-layout.md` | Grid, content frame, rail, status bar, geometry, spacing rhythm, and breakpoints. |
 | `spec/05-surface-and-shape.md` | Zero radius, hairline structure, the single sanctioned hard offset shadow, and functional accents. |
 | `spec/06-motion.md` | The single schematic easing curve, allowed structural transitions, durations, and reduced-motion behavior. |

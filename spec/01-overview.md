@@ -30,9 +30,10 @@ its colors match.
 A controlled vocabulary is a closed list of permitted terms in which each term
 carries exactly one designated meaning; synonyms and ad-hoc coinages are
 excluded. CTD applies that discipline to visual design. The palette is a closed
-list of semantic roles, the type system is a closed list of two roles, and
-structure is a closed list of hairline treatments. Every visual decision is a
-selection from that list, never an invention outside it.
+list of semantic roles, the type system is a closed list of two fixed roles
+plus one optional content role, and structure is a closed list of hairline
+treatments. Every visual decision is a selection from that list, never an
+invention outside it.
 
 The consequence is legibility of intent: because a role has one meaning, a
 color or label can be read without ambiguity. Green is action, yellow is

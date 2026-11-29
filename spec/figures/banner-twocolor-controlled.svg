@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420">
   <defs>
-    <clipPath id="g"><text x="400" y="248" text-anchor="middle" font-family="Hack Nerd Font, Hack, monospace" font-size="62" font-weight="bold" letter-spacing="4">CONTROLLED</text></clipPath>
+    <clipPath id="g"><text x="400" y="248" text-anchor="middle" font-family="B612 Mono, monospace" font-size="62" font-weight="bold" letter-spacing="4">CONTROLLED</text></clipPath>
     <linearGradient id="OIH" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#d65d0e"/><stop offset="100%" stop-color="#ebdbb2"/></linearGradient>
   </defs>
   <rect width="800" height="420" fill="#282828"/>
-  <text x="400" y="248" text-anchor="middle" font-family="Hack Nerd Font, Hack, monospace" font-size="62" font-weight="bold" letter-spacing="4" fill="url(#OIH)">CONTROLLED</text>
+  <text x="400" y="248" text-anchor="middle" font-family="B612 Mono, monospace" font-size="62" font-weight="bold" letter-spacing="4" fill="url(#OIH)">CONTROLLED</text>
   <g clip-path="url(#g)" fill="none" stroke-width="1.1" stroke="#3c3836">
     <path d="M-20 10 C 150 -16 300 36 450 10 S 700 -8 820 22"/>
     <path d="M-20 28 C 150 2 300 54 450 28 S 700 10 820 40"/>

@@ -43,10 +43,12 @@ The following typefaces are referenced by the specification as recommended
 families. They are **not redistributed** with this document. Each is used under
 its own license; refer to the upstream license for its full terms.
 
-- **Hack**: MIT license, Source Foundry. Refer to the upstream license.
-- **Inter**: SIL Open Font License 1.1, The Inter Project Authors. Refer to the
-  upstream license.
-- **Nerd Fonts**: MIT license, Ryan L. McIntyre. Refer to the upstream license.
+- **B612 Mono**: SIL Open Font License 1.1, B612 Project Authors / Airbus.
+  Upstream: https://github.com/polarsys/b612
+- **IBM Plex Sans**: SIL Open Font License 1.1, IBM Corp. / Bold Monday.
+  Upstream: https://github.com/IBM/plex
+- **Literata**: SIL Open Font License 1.1, TypeTogether / Google.
+  Upstream: https://github.com/googlefonts/literata
 
 ## Inspiration
 

@@ -1,7 +1,7 @@
 # Decorative Banner
 
-**Status:** v1.0, settled
-**Version:** 1.0
+**Status:** v1.1, settled
+**Version:** 1.1
 **Scope:** the startup and showcase banner as a named decorative exception
 **Palette:** gruvbox (MIT/X11); see [ATTRIBUTION.md](../ATTRIBUTION.md).
 
@@ -45,8 +45,8 @@ outside the neutral set.
 
 ## Wordmark treatments
 
-The wordmark is the banner's word, set in the monospace structural face (Hack,
-with monospace fallbacks) and treated in one of four ways:
+The wordmark is the banner's word, set in the monospace structural face (B612
+Mono, with monospace fallbacks) and treated in one of four ways:
 
 - **Solid ink.** The word is filled in ink `#ebdbb2` over the field.
 - **Flat tonal split.** The word is split across a single axis into two flat
