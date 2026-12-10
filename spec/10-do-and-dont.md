@@ -30,16 +30,16 @@ the corresponding chapter describes the rule in full.
   of meaning, every role color that conveys state is accompanied by a word
   label. This preserves meaning for all readers and keeps the controlled
   vocabulary legible.
-- **Mark the active window with sand `#c9b890` plus its title in the
+- **Mark the active window with sand `#cbb98f` plus its title in the
   desktop bar.** Sand marks the active window's board edge only, never a
   surface or an element inside one. Inside any surface, focus and selection
   use a local fill inversion plus a 2px rule in that surface's own ink
-  (`#3c3836` on light overlays, `#d5c4a1` on dark substrates); there is no
+  (`#332e28` on light overlays, `#e4d8c4` on dark substrates); there is no
   blue focus hue and no second focus color.
 - **Use ink and muted with word labels for status modules.** Status readouts
   use ink and muted with word labels; the module set is application-specific;
-  semantic color is reserved for actual state: urgent (red) and attention
-  (yellow), never per-module hues.
+  semantic color is reserved for the defined roles — action (green), status
+  (yellow), danger (red), and links (blue) — never per-module hues.
 - **Spend contrast sparingly.** Only one active-board marker and one
   active-element marker are present at a time. Fields spend the least
   contrast, thin rules a little, and focus the most; color is reserved for

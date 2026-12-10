@@ -1,10 +1,11 @@
 # 06: Motion
 
-**Status:** v1.0, settled
-**Version:** 1.0
+**Status:** v0.3, settled
+**Version:** 0.3
 **Scope:** easing curves, allowed transitions, durations, global and
 reduced-motion behavior
-**Palette:** gruvbox (MIT/X11); see [ATTRIBUTION.md](../ATTRIBUTION.md).
+**Palette:** CTD Harmonised One / Meet; historical reference: gruvbox
+(MIT/X11); see [ATTRIBUTION.md](../ATTRIBUTION.md).
 
 ---
 

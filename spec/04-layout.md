@@ -1,10 +1,11 @@
 # 04: Layout & Geometry
 
-**Status:** v1.0, settled
-**Version:** 1.0
+**Status:** v0.3, settled
+**Version:** 0.3
 **Scope:** grid composition, content frame, rail, desktop bar, window
   geometry, spacing rhythm, breakpoints
-**Palette:** gruvbox (MIT/X11); see [ATTRIBUTION.md](../ATTRIBUTION.md).
+**Palette:** CTD Harmonised One / Meet; historical reference: gruvbox
+(MIT/X11); see [ATTRIBUTION.md](../ATTRIBUTION.md).
 **Foundation:** This chapter derives from
 [spec/00-philosophy.md](00-philosophy.md) (Overlay and Substrate); where this
 chapter is less general, that one governs.
@@ -134,8 +135,8 @@ Substrate rule in `spec/00-philosophy.md`.
   palette); there are no per-module colors.
 - Each status readout has a short uppercase monospace word label; the specific
   module set is application-defined.
-- Semantic color is reserved for actual state only: urgent = red,
-  attention/in-progress = yellow.
+- Semantic color is reserved for the defined roles: action = green,
+  status/in-progress = yellow, danger = red, links = blue.
 - icon glyphs from the structural font can pair with tabular values in dense
   chrome, but the word label is present, never glyph + color alone.
 - Active / focused view cells use fill inversion as selection (not module
@@ -157,7 +158,7 @@ fixed.
 
 - Inner gaps are `3px/3px` and outer gaps are `5px/5px`.
 - The window border is `2px`. Border state color (unfocused / focused / urgent)
-  is defined in `spec/08-components.md`. Warm sand `#c9b890` marks the active
+  is defined in `spec/08-components.md`. Warm sand `#cbb98f` marks the active
   window, paired with the non-color cue of the active window title in the
   desktop bar.
 - Windows are fully opaque; translucency, blur, or opacity is not applied to

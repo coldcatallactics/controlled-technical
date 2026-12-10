@@ -50,8 +50,8 @@ The underlying principle, "Overlays are light; substrates and their edges are
 dark", is defined in [00-philosophy.md](00-philosophy.md).
 
 - **Dark content (substrate).** Window interiors and terminal buffers use the
-  dark variant at medium contrast. This is the writing surface: deep, neutral,
-  and quiet, so that foreground text and semantic accents carry the
+  neutral dark ramp with warm content ink. This is the writing surface: deep,
+  neutral, and quiet, so that foreground text and semantic accents carry the
   information.
 - **Content surfaces (content, not chrome).** A content surface is the region an
   application renders and styles. External files, PDFs, and embedded
@@ -59,11 +59,11 @@ dark", is defined in [00-philosophy.md](00-philosophy.md).
   styled. Content surfaces use the dark substrate ramp and their own semantic
   role tokens.
 - **Light chrome (overlay).** Menus, tooltips, popups, overlays, the launcher,
-  and the desktop bar use the light-soft variant, a paper-like layer. Window
-  borders and window edges are dark substrates. The active window's edge
-  alone turns warm sand `#c9b890`; inside any surface, focus and selection use
-  a local fill inversion plus a 2px rule in that surface's own ink
-  (`#3c3836` on light overlays, `#d5c4a1` on dark substrates). Exact values are
+  and the desktop bar use the light-soft surface, a warm paper-like layer.
+  Window borders and window edges are dark substrates. The active window's
+  edge alone turns warm sand `#cbb98f`; inside any surface, focus and selection
+  use a local fill inversion plus a 2px rule in that surface's own ink
+  (`#332e28` on light overlays, `#e4d8c4` on dark substrates). Exact values are
   specified in [02-color.md](02-color.md).
 
 The relationship between the two is the point: light overlays laid over dark

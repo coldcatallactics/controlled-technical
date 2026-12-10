@@ -1,8 +1,10 @@
 # CTD: Typography Specification
 
-**Status:** v1.2, settled
-**Version:** 1.2
-**Scope:** type roles, stacks, type scale, treatments, measures, delivery
+**Status:** v0.3, settled
+**Version:** 0.3
+**Scope:** type roles, stacks, type scale, treatments, measures, reading
+modes, delivery
+**Palette:** CTD Harmonised One; see [ATTRIBUTION.md](../ATTRIBUTION.md).
 
 Type is a controlled vocabulary of two fixed roles plus one optional third. A
 monospace role carries all structure; a sans role carries prose; an optional
@@ -159,6 +161,9 @@ To read as CTD, a surface uses type as described below.
 - Dense status readouts use compact three-character labels.
 - Measures are 66ch intro, 68ch panels, 72ch body, 76ch notes.
 - Prose is antialiased with body line-height 1.55 and heading line-height 1.2.
+- Type profiles follow the reading purpose: continuous prose, dense UI prose
+  and notes, structural labels, code, chrome, status labels, and figure labels
+  (§7).
 
 ### Discouraged practice
 
@@ -168,7 +173,29 @@ To read as CTD, a surface uses type as described below.
 
 ---
 
-## 7. Web-font delivery
+## 7. Reading modes
+
+Type profiles are selected by reading purpose, not by surface. The fixed roles
+in §1-§4 serve every mode; only size, weight, measure, and color change. Every
+profile uses the CTD Harmonised One values.
+
+| Mode | Role | Size / weight | Treatment |
+| --- | --- | --- | --- |
+| Continuous prose | sans | 17px / 400 | line-height 1.55; measure 72ch; body ink `#e4d8c4` on paper `#242424`; links use link blue `#77a8c4` plus underline |
+| Dense UI prose / notes | sans | 16px / 400; notes 13-14px / 400 | compact interface prose; notes use muted `#c9bda7` |
+| Structural labels | mono | 10-12.5px / 400; titles 14px / 700 | UPPERCASE with `0.04em`-`0.08em` tracking |
+| Code | mono | 11-13px / 400 | syntax uses the semantic role text colors; comments use muted `#c9bda7` |
+| Chrome / menu | mono | 10-12px / 400 | dark-on-light: ink `#332e28` on chrome `#efe5d4` |
+| Status / error labels | mono | 10-12px / 700 | word plus mark; color is never the sole cue |
+| Figure labels | mono | 9-11px / 400 | word labels and legend entries |
+
+The 17px setting is a size in the continuous-prose mode, not a new weight.
+Prose weights remain 400 and 700 only; 500 and 600 are disallowed in every
+mode.
+
+---
+
+## 8. Web-font delivery
 
 - Fonts are **self-hosted**; no external font host is required at runtime.
 - Use `font-display: swap` so text renders immediately with the fallback face

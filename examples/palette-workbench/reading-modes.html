@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CTD Palette Workbench — Reading Modes</title>
+<link rel="stylesheet" href="reference.css">
+<style>
+  :root {
+    --paper: #242424;
+    --bg: #1b1b1b;
+    --ink: #e4d8c4;
+    --ink-max: #f5ecd9;
+    --muted: #c9bda7;
+    --tertiary: #b3a68e;
+    --disabled: #8f8271;
+    --line: #4d4d4d;
+    --rule: #666666;
+    --border: #8c8c8c;
+    --link: #77a8c4;
+    --action: #a3b25c;
+    --status: #d6ad58;
+    --danger: #e88379;
+    --chrome-bg: #efe5d4;
+    --chrome-ink: #332e28;
+    --chrome-muted: #675f53;
+    --chrome-border: #8b7f6f;
+    --chrome-hairline: #c5b8a2;
+  }
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .mode-card { display: flex; flex-direction: column; }
+  .mode-sample {
+    flex: 1 1 auto;
+    min-height: 132px;
+    padding: 18px;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .mode-sample.tight { padding: 14px 16px; }
+  .mode-sample p { margin: 0; }
+  .mode-sample p + p { margin-top: 10px; }
+  .prose-sample {
+    max-width: 60ch;
+    font: 400 17px/1.55 var(--lab-sans);
+    letter-spacing: 0;
+  }
+  .prose-sample a {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .dense-sample {
+    max-width: 58ch;
+    font: 400 16px/1.5 var(--lab-sans);
+  }
+  .label-sample {
+    font: 400 12.5px/1.4 var(--lab-mono);
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .label-sample b {
+    color: var(--ink);
+    font-weight: 400;
+  }
+  .title-sample {
+    font: 700 14px/1.3 var(--lab-sans);
+    letter-spacing: .01em;
+    color: var(--ink-max);
+  }
+  .title-sample span {
+    display: block;
+    margin-top: 6px;
+    font: 400 12px/1.45 var(--lab-sans);
+    color: var(--muted);
+  }
+  .code-sample {
+    margin: 0;
+    font: 400 12px/1.6 var(--lab-mono);
+    color: var(--ink);
+    overflow-x: auto;
+  }
+  .code-sample .comment { color: var(--tertiary); }
+  .code-sample .keyword { color: #c08aa6; }
+  .code-sample .string { color: var(--action); }
+  .code-sample .number { color: var(--status); }
+  .code-sample .name { color: var(--link); }
+  .code-sample .error { color: var(--danger); }
+  .chrome-demo {
+    border: 1px solid var(--chrome-border);
+    background: var(--chrome-bg);
+    color: var(--chrome-ink);
+  }
+  .chrome-bar-demo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 9px;
+    border-bottom: 1px solid var(--chrome-hairline);
+    font: 400 10px/1.4 var(--lab-mono);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .chrome-bar-demo b { font-weight: 700; }
+  .chrome-bar-demo .muted { color: var(--chrome-muted); }
+  .chrome-menu-demo { padding: 5px 0; }
+  .chrome-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 5px 9px;
+    font: 400 11px/1.4 var(--lab-mono);
+    letter-spacing: .03em;
+  }
+  .chrome-row.is-active {
+    background: #d9cbb5;
+    box-shadow: inset 2px 0 0 var(--chrome-ink);
+  }
+  .chrome-row .key { color: var(--chrome-muted); }
+  .status-demo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    align-items: baseline;
+    font: 700 11px/1.4 var(--lab-mono);
+    letter-spacing: .05em;
+  }
+  .status-demo .state {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .status-demo i {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+  }
+  .status-demo .live { color: var(--action); }
+  .status-demo .live i { background: #87964a; }
+  .status-demo .wip { color: var(--status); }
+  .status-demo .wip i { background: #b58e3f; }
+  .status-demo .fail { color: var(--danger); }
+  .status-demo .fail i { background: #cf6257; }
+  .status-demo .note { color: var(--muted); }
+  .status-demo .note i { background: var(--muted); }
+  .figure-demo {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 88px;
+    padding-top: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .figure-demo i {
+    flex: 1 1 0;
+    display: block;
+    min-width: 0;
+  }
+  .figure-labels {
+    display: flex;
+    gap: 8px;
+    margin-top: 6px;
+    font: 400 10px/1.3 var(--lab-mono);
+    letter-spacing: .04em;
+    color: var(--muted);
+  }
+  .figure-labels span { flex: 1 1 0; text-align: center; }
+  .mode-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--lab-border);
+    background: var(--lab-panel);
+  }
+  .mode-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+  }
+  .mode-table th,
+  .mode-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--lab-border);
+    text-align: left;
+    vertical-align: top;
+  }
+  .mode-table tr:last-child td { border-bottom: 0; }
+  .mode-table th {
+    font: 700 9px/1.3 var(--lab-mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--lab-dim);
+    background: #15120f;
+  }
+  .mode-table td {
+    font: 11px/1.5 var(--lab-mono);
+    color: var(--lab-muted);
+  }
+  .mode-table td:first-child {
+    color: var(--lab-text);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .mode-table td:nth-child(2),
+  .mode-table td:nth-child(3) {
+    color: var(--lab-accent);
+    white-space: nowrap;
+  }
+  .mode-table code {
+    font: 10px/1.45 var(--lab-mono);
+    color: var(--lab-text);
+  }
+  .value-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 18px;
+  }
+  .value-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 8px;
+    border: 1px solid var(--lab-border);
+    background: var(--lab-panel);
+    font: 9px/1.3 var(--lab-mono);
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--lab-muted);
+  }
+  .value-chip i {
+    width: 12px;
+    height: 12px;
+    border: 1px solid var(--lab-border);
+  }
+  .value-chip b { color: var(--lab-text); font-weight: 700; }
+  .read-note {
+    max-width: 96ch;
+    margin: 10px 0 0;
+    font: 10.5px/1.55 var(--lab-mono);
+    color: var(--lab-muted);
+  }
+  .read-note b { color: var(--lab-text); }
+  @media (max-width: 900px) {
+    .mode-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="reference-head">
+  <div class="brand"><span>//</span> CTD PALETTE WORKBENCH / READING MODES</div>
+  <h1>One palette, sized by purpose.</h1>
+  <p>Meet final: body ink <b>#e4d8c4</b> on paper <b>#242424</b> measures <b>11.0:1</b>; the cream overlay <b>#efe5d4</b> measures <b>12.4:1</b> against paper. APCA is roughly <b>Lc −81</b> for body text. Reference sizes below are CSS pixels at standard zoom and 400 weight unless a purpose needs 700. <a class="back" href="index.html">Back to the workbench →</a> · <a class="back" href="validation.html">Validation →</a></p>
+  <p>This is the per-purpose type model, not a second palette. The same ink, role colors, and chrome values are reused at the size each purpose needs; continuous prose keeps the 17px/400 body chosen for the final.</p>
+  <div class="value-strip" aria-label="Meet values">
+    <span class="value-chip"><i style="background:#e4d8c4"></i>TEXT <b>#E4D8C4</b></span>
+    <span class="value-chip"><i style="background:#242424"></i>PAPER <b>#242424</b></span>
+    <span class="value-chip"><i style="background:#efe5d4"></i>OVERLAY <b>#EFE5D4</b></span>
+    <span class="value-chip"><i style="background:#332e28"></i>CHROME INK <b>#332E28</b></span>
+    <span class="value-chip">BODY <b>11.0:1</b></span>
+    <span class="value-chip">APCA <b>−81</b></span>
+  </div>
+</header>
+
+<main class="reference">
+
+  <section class="reference-section">
+    <h2 class="section-title">MODE TABLE / <span>PURPOSE → SIZE → WEIGHT</span></h2>
+    <div class="mode-table-wrap">
+      <table class="mode-table">
+        <thead>
+          <tr><th>Purpose</th><th>Size</th><th>Weight</th><th>Use</th><th>Sample role</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Continuous prose</td><td>17px</td><td>400</td><td>Long-form reading, documentation, articles</td><td><code>--ink on --paper</code></td></tr>
+          <tr><td>Dense UI</td><td>16px</td><td>400</td><td>Panels, forms, short explanations, control descriptions</td><td><code>--ink on --paper</code></td></tr>
+          <tr><td>Labels</td><td>10–12.5px</td><td>400</td><td>Field labels, metadata, navigation; usually uppercase with tracking</td><td><code>--muted / --tertiary</code></td></tr>
+          <tr><td>Titles</td><td>14px</td><td>700</td><td>Section and card titles</td><td><code>--ink-max</code></td></tr>
+          <tr><td>Code</td><td>11–13px</td><td>400</td><td>Terminal, inline code, code blocks</td><td><code>--code-*</code></td></tr>
+          <tr><td>Chrome</td><td>10–12px</td><td>400</td><td>App chrome, menus, status bars</td><td><code>--chrome-ink on --chrome-bg</code></td></tr>
+          <tr><td>Status</td><td>10–12px</td><td>700</td><td>State words; always paired with a role mark</td><td><code>--action / --status / --danger</code></td></tr>
+          <tr><td>Figure labels</td><td>9–11px</td><td>400</td><td>Axes, legends, figure annotations</td><td><code>--muted / --tertiary</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="read-note"><b>Rule:</b> size and weight follow the reading task. Color does not change between modes; the same Meet ink and cream overlay are used everywhere. Status words stay short, uppercase, bold, and backed by a mark.</p>
+  </section>
+
+  <section class="reference-section">
+    <h2 class="section-title">SAMPLES / <span>MEET PALETTE AT WORKING SIZES</span></h2>
+    <div class="mode-grid">
+
+      <article class="reference-card mode-card">
+        <div class="card-head"><span class="card-label">CONTINUOUS PROSE <b>17PX / 400</b></span><span class="card-note">BODY 11.0:1 · APCA −81</span></div>
+        <div class="mode-sample">
+          <p class="prose-sample">A technical surface reads as a document first: the page should feel warm without asking the eye to notice why. Body text is ink on paper; notes step down to muted, and <a href="#">links keep an underline</a> so meaning does not depend on hue alone.</p>
+        </div>
+        <div class="card-foot">Use for long-form reading. Line-height 1.55; measure around 60–68ch.</div>
+      </article>
+
+      <article class="reference-card mode-card">
+        <div class="card-head"><span class="card-label">DENSE UI <b>16PX / 400</b></span><span class="card-note">SHORT PROSE · NOT CONTINUOUS</span></div>
+        <div class="mode-sample tight">
+          <p class="dense-sample">Contrast audit is still in progress. The panel keeps short explanations compact; continuous reading should move back to the 17px prose mode.</p>
+        </div>
+        <div class="card-foot">Use for panels, forms, and control descriptions. Keep runs short.</div>
+      </article>
+
+      <article class="reference-card mode-card">
+        <div class="card-head"><span class="card-label">LABELS <b>10–12.5PX / 400</b></span><span class="card-note">MUTED / TERTIARY</span></div>
+        <div class="mode-sample tight">
+          <p class="label-sample">FIELD LABEL / <b>VALUE</b><br>UPDATED 2026-12-10 · 09:41<br>SECTION 02 / METADATA</p>
+        </div>
+        <div class="card-foot">Uppercase labels use tracking; keep them short and secondary.</div>
+      </article>
+
+      <article class="reference-card mode-card">
+        <div class="card-head"><span class="card-label">TITLES <b>14PX / 700</b></span><span class="card-note">INK MAX</span></div>
+        <div class="mode-sample tight">
+          <p class="title-sample">Semantic roles<span>A title is structure, not body text. The supporting line stays at a smaller size and muted ink.</span></p>
+        </div>
+        <div class="card-foot">Use 700 only for titles and status words; body stays 400.</div>
+      </article>
+
+      <article class="reference-card mode-card">
+        <div class="card-head"><span class="card-label">CODE <b>11–13PX / 400</b></span><span class="card-note">TEXT ROLES / NOT MARKS</span></div>
+        <div class="mode-sample tight">
+          <pre class="code-sample"><code><span class="comment">// resolve a semantic role</span>
+<span class="keyword">const</span> role = <span class="string">"danger"</span>;
+<span class="keyword">if</span> (contrast(role) &lt; <span class="number">4.5</span>) {
+  <span class="error">throw</span> <span class="keyword">new</span> <span class="name">Error</span>(<span class="string">"low contrast"</span>);
+}</code></pre>
+        </div>
+        <div class="card-foot">Code keeps readable role text; syntax hue is functional, not decorative.</div>
+      </article>
+
+      <article class="reference-card mode-card">
+        <div class="card-head"><span class="card-label">CHROME <b>10–12PX / 400</b></span><span class="card-note">#332E28 ON #EFE5D4</span></div>
+        <div class="mode-sample tight" style="padding:0;background:var(--chrome-bg)">
+          <div class="chrome-demo">
+            <div class="chrome-bar-demo"><span><b>// CONTROLLED TECHNICAL</b></span><span class="muted">MEET / 12.4:1</span></div>
+            <div class="chrome-menu-demo">
+              <div class="chrome-row is-active"><span>OPEN CONTENT</span><span class="key">↵</span></div>
+              <div class="chrome-row"><span>COPY LINK</span><span class="key">C</span></div>
+              <div class="chrome-row"><span>PASTE</span><span class="key">V</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-foot">Chrome uses the cream overlay as its own surface with darker role values.</div>
+      </article>
+
+      <article class="reference-card mode-card">
+        <div class="card-head"><span class="card-label">STATUS <b>10–12PX / 700</b></span><span class="card-note">WORD + MARK</span></div>
+        <div class="mode-sample tight">
+          <div class="status-demo">
+            <span class="state live"><i></i>LIVE / ACTION</span>
+            <span class="state wip"><i></i>WIP / STATUS</span>
+            <span class="state fail"><i></i>ERROR / FAIL</span>
+            <span class="state note"><i></i>NOTE</span>
+          </div>
+        </div>
+        <div class="card-foot">Status is short, bold, and always paired with a visible mark.</div>
+      </article>
+
+      <article class="reference-card mode-card">
+        <div class="card-head"><span class="card-label">FIGURE LABELS <b>9–11PX / 400</b></span><span class="card-note">AXES / LEGENDS</span></div>
+        <div class="mode-sample tight">
+          <div class="figure-demo" aria-hidden="true">
+            <i style="height:72%;background:#87964a"></i>
+            <i style="height:58%;background:#b58e3f"></i>
+            <i style="height:46%;background:#cf6257"></i>
+            <i style="height:34%;background:#559a82"></i>
+            <i style="height:22%;background:#a8708c"></i>
+            <i style="height:14%;background:#c1743c"></i>
+          </div>
+          <div class="figure-labels" aria-hidden="true"><span>LIVE</span><span>WIP</span><span>FAIL</span><span>AUX</span><span>QTY A</span><span>QTY B</span></div>
+        </div>
+        <div class="card-foot">Figure labels are supporting marks; the data shape carries the reading.</div>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="reference-foot">
+  CTD PALETTE WORKBENCH / READING MODES · <a href="index.html">WORKBENCH</a> · <a href="validation.html">VALIDATION</a> · <a href="site-mockup.html">CATALLACTICS MOCKUP</a> · <a href="../../ATTRIBUTION.md">ATTRIBUTION</a>
+</footer>
+
+</body>
+</html>

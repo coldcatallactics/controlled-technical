@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CTD Palette Workbench — Harmonised One / Meet</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="lab-bar">
+    <div class="lab-bar-inner">
+      <div class="lab-brand"><span class="lab-mark">//</span> CTD PALETTE WORKBENCH <span class="lab-sub">HARMONISED ONE / MEET</span></div>
+      <p class="lab-note">
+        <span>Single final preview: warm ink <b>#e4d8c4</b>, cream overlay <b>#efe5d4</b>, neutral ground. Body 17px/400 · APCA −81.</span>
+        <span class="lab-legend"><a href="reading-modes.html">READING MODES</a> · <a href="validation.html">VALIDATION</a> · <a href="site-mockup.html">CATALLACTICS MOCKUP</a></span>
+        <span class="lab-legend">TEXT = role words · MARK = rules and chips · RATIOS = WCAG contrast · APCA = Lc diagnostic.</span>
+      </p>
+    </div>
+  </header>
+
+  <main id="stage" class="stage">
+    <noscript>
+      <p class="noscript">This preview renders with JavaScript. The token set is defined in <code>app.js</code>.</p>
+    </noscript>
+  </main>
+
+  <footer class="lab-footer">
+    <span>CTD PALETTE WORKBENCH / HARMONISED ONE / MEET · <a href="reading-modes.html">READING MODES</a> · <a href="validation.html">VALIDATION</a> · <a href="site-mockup.html">CATALLACTICS MOCKUP</a></span>
+    <span>CUSTOM PALETTE DERIVED FROM THE CTD WARM-NEUTRAL DIRECTION. GRUVBOX (MIT/X11, © PAVEL PERTSEV) REMAINS THE HISTORICAL REFERENCE. <a href="../../ATTRIBUTION.md">ATTRIBUTION</a></span>
+  </footer>
+
+  <template id="specimen-template">
+    <div class="specimen">
+
+      <div class="chrome-bar">
+        <div class="wordmark">
+          <span class="mark">//</span>
+          <span class="wordmark-full">CONTROLLED TECHNICAL</span>
+          <span class="wordmark-compact">CTD</span>
+          <span class="wordmark-sub">HARMONISED ONE</span>
+        </div>
+        <div class="chrome-readouts">
+          <span class="readout">THEME <b data-theme-code>—</b></span>
+          <span class="readout">TYPE <b>17PX / 400</b></span>
+          <span class="readout">BODY <b data-pair="ink-paper">—</b></span>
+        </div>
+        <div class="chrome-states">
+          <span class="chrome-state c-chrome-action">■ LIVE</span>
+          <span class="chrome-state c-chrome-status">■ WIP</span>
+          <span class="chrome-state c-chrome-danger">■ ERROR</span>
+        </div>
+      </div>
+
+      <div class="board">
+        <div class="sheet">
+
+          <aside class="rail" aria-label="Theme details and contrast audit">
+            <div class="rail-block">
+              <div class="rail-kicker">THEME</div>
+              <div class="rail-title" data-theme-name>—</div>
+              <p class="rail-desc" data-theme-desc>—</p>
+            </div>
+
+            <div class="rail-block">
+              <div class="rail-kicker">TYPE PROFILE</div>
+              <p class="rail-desc" data-type-note>—</p>
+            </div>
+
+            <div class="rail-block">
+              <div class="rail-kicker">CORE PALETTE</div>
+              <div class="swatches">
+                <div class="swatch"><i style="background:var(--bg)"></i><span>BG</span><code data-hex="--bg">—</code></div>
+                <div class="swatch"><i style="background:var(--paper)"></i><span>PAPER</span><code data-hex="--paper">—</code></div>
+                <div class="swatch"><i style="background:var(--ink)"></i><span>INK</span><code data-hex="--ink">—</code></div>
+                <div class="swatch"><i style="background:var(--muted)"></i><span>MUTED</span><code data-hex="--muted">—</code></div>
+                <div class="swatch"><i style="background:var(--focus-board)"></i><span>FOCUS</span><code data-hex="--focus-board">—</code></div>
+                <div class="swatch"><i style="background:var(--chrome-bg)"></i><span>CHROME</span><code data-hex="--chrome-bg">—</code></div>
+                <div class="swatch"><i style="background:var(--link)"></i><span>LINK</span><code data-hex="--link">—</code></div>
+                <div class="swatch"><i style="background:var(--action-mark)"></i><span>ACTION</span><code data-hex="--action-mark">—</code></div>
+                <div class="swatch"><i style="background:var(--status-mark)"></i><span>STATUS</span><code data-hex="--status-mark">—</code></div>
+                <div class="swatch"><i style="background:var(--danger-mark)"></i><span>DANGER</span><code data-hex="--danger-mark">—</code></div>
+                <div class="swatch"><i style="background:var(--aqua-mark)"></i><span>AQUA</span><code data-hex="--aqua-mark">—</code></div>
+                <div class="swatch"><i style="background:var(--purple-mark)"></i><span>PURPLE</span><code data-hex="--purple-mark">—</code></div>
+                <div class="swatch"><i style="background:var(--orange-mark)"></i><span>ORANGE</span><code data-hex="--orange-mark">—</code></div>
+              </div>
+              <p class="audit-note">ROLE MARKS SHOWN; ROLE TEXT VALUES ARE IN TABLE 02.</p>
+            </div>
+
+            <div class="rail-block">
+              <div class="rail-kicker">CONTRAST AUDIT</div>
+              <table class="audit">
+                <tr><td>INK / PAPER</td><td data-pair="ink-paper">—</td></tr>
+                <tr><td>MUTED / PAPER</td><td data-pair="muted-paper">—</td></tr>
+                <tr><td>TERTIARY / PAPER</td><td data-pair="tertiary-paper">—</td></tr>
+                <tr><td>BORDER / PAPER</td><td data-pair="border-paper">—</td></tr>
+                <tr><td>FOCUS / BG</td><td data-pair="focus-bg">—</td></tr>
+                <tr><td>LINK / PAPER</td><td data-pair="link-paper">—</td></tr>
+                <tr><td>DANGER / PAPER</td><td data-pair="danger-paper">—</td></tr>
+                <tr><td>STATUS / PAPER</td><td data-pair="status-paper">—</td></tr>
+                <tr><td>CHROME INK / BG</td><td data-pair="chrome-ink">—</td></tr>
+                <tr><td>OVERLAY / PAPER</td><td data-pair="chrome-bg-paper">—</td></tr>
+                <tr><td>CHROME MUTED / BG</td><td data-pair="chrome-muted">—</td></tr>
+                <tr><td>CHROME TERTIARY / BG</td><td data-pair="chrome-tertiary">—</td></tr>
+                <tr><td>CHROME BORDER / BG</td><td data-pair="chrome-border">—</td></tr>
+                <tr><td>CHROME LINK / BG</td><td data-pair="chrome-link">—</td></tr>
+                <tr><td>CHROME ACTION / BG</td><td data-pair="chrome-action">—</td></tr>
+                <tr><td>CHROME STATUS / BG</td><td data-pair="chrome-status">—</td></tr>
+                <tr><td>CHROME DANGER / BG</td><td data-pair="chrome-danger">—</td></tr>
+                <tr><td>CHROME AQUA / BG</td><td data-pair="chrome-aqua">—</td></tr>
+                <tr><td>CHROME PURPLE / BG</td><td data-pair="chrome-purple">—</td></tr>
+                <tr><td>CHROME ORANGE / BG</td><td data-pair="chrome-orange">—</td></tr>
+              </table>
+              <div class="audit-note">! below 4.5 text / 3.0 mark / 3.0 non-text</div>
+            </div>
+
+            <div class="rail-block">
+              <div class="rail-kicker">APCA / LC</div>
+              <table class="audit">
+                <tr><td>BODY / PAPER</td><td data-apca="ink-paper">—</td></tr>
+                <tr><td>MUTED / PAPER</td><td data-apca="muted-paper">—</td></tr>
+                <tr><td>CHROME INK / BG</td><td data-apca="chrome-ink">—</td></tr>
+                <tr><td>ROLE MIN / PAPER</td><td data-apca-min>—</td></tr>
+              </table>
+              <div class="audit-note">APCA 0.1.9 · NEGATIVE = LIGHT ON DARK · 17PX/400 BODY</div>
+            </div>
+
+            <div class="rail-block">
+              <div class="rail-kicker">READING MODEL</div>
+              <p class="rail-desc" data-reading-model>Body text is ink. Muted and tertiary carry notes. Links and state words use role text; rules and chips use role marks. Focus is never a hue.</p>
+            </div>
+          </aside>
+
+          <div class="main">
+            <header class="sheet-head">
+              <div class="eyebrow">// COLOR SPECIMEN / <span data-theme-code>—</span></div>
+              <h1 data-theme-name>—</h1>
+              <p class="lede" data-theme-desc>—</p>
+              <div class="meta-row">
+                <span>THEME / <b>MEET</b></span>
+                <span>BODY / <b data-pair="ink-paper">—</b></span>
+                <span>OVERLAY / PAPER / <b data-pair="chrome-bg-paper">—</b></span>
+                <span>TYPE / 17PX / 400</span>
+              </div>
+            </header>
+
+            <section class="section">
+              <div class="section-head"><span class="num">01</span><h2>INK &amp; TYPE</h2><span class="note">TEXT RAMP / CONTRAST</span></div>
+              <div class="ink-grid">
+                <div class="ink-sample">
+                  <div class="sample-label">MAX <code data-hex="--ink-max">—</code></div>
+                  <div class="sample-text c-ink-max">Controlled</div>
+                  <div class="sample-ratio" data-pair="ink-max-paper">—</div>
+                </div>
+                <div class="ink-sample">
+                  <div class="sample-label">INK <code data-hex="--ink">—</code></div>
+                  <div class="sample-text c-ink">Specimen</div>
+                  <div class="sample-ratio" data-pair="ink-paper">—</div>
+                </div>
+                <div class="ink-sample">
+                  <div class="sample-label">MUTED <code data-hex="--muted">—</code></div>
+                  <div class="sample-text c-muted">Secondary</div>
+                  <div class="sample-ratio" data-pair="muted-paper">—</div>
+                </div>
+                <div class="ink-sample">
+                  <div class="sample-label">TERTIARY <code data-hex="--tertiary">—</code></div>
+                  <div class="sample-text c-tertiary">Metadata</div>
+                  <div class="sample-ratio" data-pair="tertiary-paper">—</div>
+                </div>
+                <div class="ink-sample">
+                  <div class="sample-label">DISABLED <code data-hex="--disabled">—</code></div>
+                  <div class="sample-text c-disabled">Disabled</div>
+                  <div class="sample-ratio" data-pair="disabled-paper">—</div>
+                </div>
+              </div>
+              <p class="table-note" data-contrast-note>Body ink / paper target: —</p>
+              <div class="prose">
+                <h3 class="prose-h">A technical surface reads as a document, not a decoration.</h3>
+                <p>Body text is ink on paper. Secondary notes step down to muted; metadata uses tertiary; disabled content is deliberately quiet. <a class="link" href="#">A link is blue and underlined</a>, so meaning does not depend on hue alone.</p>
+                <p class="prose-meta">INK / PAPER <b data-pair="ink-paper">—</b> · MUTED / PAPER <b data-pair="muted-paper">—</b> · TERTIARY / PAPER <b data-pair="tertiary-paper">—</b></p>
+              </div>
+            </section>
+
+            <section class="section">
+              <div class="section-head"><span class="num">02</span><h2>SEMANTIC ROLES</h2><span class="note">TEXT / MARK / MEANING</span></div>
+              <table class="role-table">
+                <thead>
+                  <tr><th>ROLE</th><th>TEXT</th><th>MARK</th><th class="col-meaning">MEANING</th><th class="col-ratio">TEXT / MARK</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="role-name">GREEN</td>
+                    <td><span class="role-text c-action">LIVE / ACTION</span></td>
+                    <td><span class="mark-chip" style="background:var(--action-mark)"></span></td>
+                    <td class="role-meaning">action · positive · live</td>
+                    <td class="ratio"><b data-pair="action-paper">—</b> / <span data-pair="action-mark-paper">—</span></td>
+                  </tr>
+                  <tr>
+                    <td class="role-name">YELLOW</td>
+                    <td><span class="role-text c-status">WIP / STATUS</span></td>
+                    <td><span class="mark-chip" style="background:var(--status-mark)"></span></td>
+                    <td class="role-meaning">status · in-progress · WIP</td>
+                    <td class="ratio"><b data-pair="status-paper">—</b> / <span data-pair="status-mark-paper">—</span></td>
+                  </tr>
+                  <tr>
+                    <td class="role-name">BLUE</td>
+                    <td><span class="role-text c-link">LINK / NAV</span></td>
+                    <td><span class="mark-chip" style="background:var(--link-mark)"></span></td>
+                    <td class="role-meaning">links · navigation</td>
+                    <td class="ratio"><b data-pair="link-paper">—</b> / <span data-pair="link-mark-paper">—</span></td>
+                  </tr>
+                  <tr>
+                    <td class="role-name">RED</td>
+                    <td><span class="role-text c-danger">ERROR / FAIL</span></td>
+                    <td><span class="mark-chip" style="background:var(--danger-mark)"></span></td>
+                    <td class="role-meaning">fail · urgent · error</td>
+                    <td class="ratio"><b data-pair="danger-paper">—</b> / <span data-pair="danger-mark-paper">—</span></td>
+                  </tr>
+                  <tr>
+                    <td class="role-name">AQUA</td>
+                    <td><span class="role-text c-aqua">AUX / GHOST</span></td>
+                    <td><span class="mark-chip" style="background:var(--aqua-mark)"></span></td>
+                    <td class="role-meaning">auxiliary · projections · ghosts</td>
+                    <td class="ratio"><b data-pair="aqua-paper">—</b> / <span data-pair="aqua-mark-paper">—</span></td>
+                  </tr>
+                  <tr>
+                    <td class="role-name">PURPLE</td>
+                    <td><span class="role-text c-purple">QTY A / +42</span></td>
+                    <td><span class="mark-chip" style="background:var(--purple-mark)"></span></td>
+                    <td class="role-meaning">additional quantity</td>
+                    <td class="ratio"><b data-pair="purple-paper">—</b> / <span data-pair="purple-mark-paper">—</span></td>
+                  </tr>
+                  <tr>
+                    <td class="role-name">ORANGE</td>
+                    <td><span class="role-text c-orange">QTY B / +18</span></td>
+                    <td><span class="mark-chip" style="background:var(--orange-mark)"></span></td>
+                    <td class="role-meaning">additional quantity</td>
+                    <td class="ratio"><b data-pair="orange-paper">—</b> / <span data-pair="orange-mark-paper">—</span></td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="table-note" data-reading-note>TEXT = role word · MARK = 2px rule or chip · ratios computed on paper</p>
+            </section>
+
+            <section class="section">
+              <div class="section-head"><span class="num">03</span><h2>CONTROLS &amp; FOCUS</h2><span class="note">INVERSION / RULE / NO HUE</span></div>
+              <div class="control-row">
+                <button class="btn">SAVE</button>
+                <button class="btn is-focus">SAVE / FOCUS</button>
+                <button class="btn is-disabled" disabled>DISABLED</button>
+                <a class="link" href="#">INLINE LINK →</a>
+              </div>
+              <div class="state-row">
+                <div class="state-card">
+                  <div class="state-label">BOARD FOCUS / 2PX</div>
+                  <div class="board-sample">ACTIVE WINDOW</div>
+                </div>
+                <div class="state-card">
+                  <div class="state-label">ELEMENT FOCUS / INVERT</div>
+                  <div class="focus-sample">FIELD / INK RULE</div>
+                </div>
+                <div class="state-card">
+                  <div class="state-label">SELECTION / INVERT</div>
+                  <div class="selection-sample">ROW 03</div>
+                </div>
+                <div class="state-card">
+                  <div class="state-label">INACTIVE / 2PX</div>
+                  <div class="inactive-sample">WINDOW</div>
+                </div>
+              </div>
+            </section>
+
+            <section class="section">
+              <div class="section-head"><span class="num">04</span><h2>CALLOUTS</h2><span class="note">ROLE TEXT + MARK</span></div>
+              <div class="callout-grid">
+                <div class="callout role-green">
+                  <div class="callout-head"><span class="callout-role">LIVE / ACTION</span><span class="callout-meta">GREEN</span></div>
+                  <p>Build is current. Deployment is permitted.</p>
+                </div>
+                <div class="callout role-yellow">
+                  <div class="callout-head"><span class="callout-role">WIP / STATUS</span><span class="callout-meta">YELLOW</span></div>
+                  <p>Contrast audit is still in progress.</p>
+                </div>
+                <div class="callout role-red">
+                  <div class="callout-head"><span class="callout-role">ERROR / FAIL</span><span class="callout-meta">RED</span></div>
+                  <p>Manifest check failed. Retry after repair.</p>
+                </div>
+                <div class="callout role-note">
+                  <div class="callout-head"><span class="callout-role">NOTE / PLAN</span><span class="callout-meta">MUTED</span></div>
+                  <p>Reserved hues stay quiet outside actual state.</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="section">
+              <div class="section-head"><span class="num">05</span><h2>TABLE &amp; DATA</h2><span class="note">DOTTED ROWS / TABULAR VALUES</span></div>
+              <table class="data-table">
+                <thead>
+                  <tr><th>JOB</th><th>STATE</th><th class="num-col">READY</th><th>NOTE</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>render.spec</td><td><span class="state-cell"><i class="state-mark" style="background:var(--action-mark)"></i><span class="c-action">LIVE</span></span></td><td class="num-col">12</td><td class="muted">—</td></tr>
+                  <tr><td>color.audit</td><td><span class="state-cell"><i class="state-mark" style="background:var(--status-mark)"></i><span class="c-status">WIP</span></span></td><td class="num-col">08</td><td class="muted">contrast</td></tr>
+                  <tr><td>publish.assets</td><td><span class="state-cell"><i class="state-mark" style="background:var(--danger-mark)"></i><span class="c-danger">FAIL</span></span></td><td class="num-col">00</td><td class="muted">retry</td></tr>
+                  <tr><td>token.sync</td><td><span class="state-cell"><i class="state-mark" style="background:var(--muted)"></i><span class="c-muted">NOTE</span></span></td><td class="num-col">04</td><td class="muted">figures</td></tr>
+                  <tr class="is-selected"><td>index.rebuild</td><td><span>AUX</span></td><td class="num-col">—</td><td>scheduled</td></tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section class="section">
+              <div class="section-head"><span class="num">06</span><h2>FIGURE</h2><span class="note">MARKS / FLAT / LABELLED</span></div>
+              <div class="figure">
+                <svg viewBox="0 0 560 200" role="img" aria-label="Semantic series bar chart">
+                  <g stroke="var(--line)" stroke-width="1">
+                    <line x1="50" y1="160" x2="540" y2="160"></line>
+                    <line x1="50" y1="120" x2="540" y2="120" stroke-dasharray="2 4"></line>
+                    <line x1="50" y1="80" x2="540" y2="80" stroke-dasharray="2 4"></line>
+                    <line x1="50" y1="40" x2="540" y2="40" stroke-dasharray="2 4"></line>
+                  </g>
+                  <g fill="var(--tertiary)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" letter-spacing=".04em">
+                    <text x="50" y="174">0</text>
+                    <text x="50" y="124">25</text>
+                    <text x="50" y="84">50</text>
+                    <text x="50" y="44">75</text>
+                  </g>
+                  <g>
+                    <rect x="80" y="45" width="54" height="115" fill="var(--figure-live)"></rect>
+                    <rect x="160" y="67" width="54" height="93" fill="var(--figure-wip)"></rect>
+                    <rect x="240" y="86" width="54" height="74" fill="var(--figure-fail)"></rect>
+                    <rect x="320" y="106" width="54" height="54" fill="var(--figure-aux)"></rect>
+                    <rect x="400" y="125" width="54" height="35" fill="var(--figure-qty-a)"></rect>
+                    <rect x="480" y="138" width="54" height="22" fill="var(--figure-qty-b)"></rect>
+                  </g>
+                  <g fill="var(--ink)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="middle" letter-spacing=".04em">
+                    <text x="107" y="39">72</text>
+                    <text x="187" y="61">58</text>
+                    <text x="267" y="80">46</text>
+                    <text x="347" y="100">34</text>
+                    <text x="427" y="119">22</text>
+                    <text x="507" y="132">14</text>
+                  </g>
+                  <g fill="var(--muted)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="middle" letter-spacing=".04em">
+                    <text x="107" y="188">LIVE</text>
+                    <text x="187" y="188">WIP</text>
+                    <text x="267" y="188">FAIL</text>
+                    <text x="347" y="188">AUX</text>
+                    <text x="427" y="188">QTY A</text>
+                    <text x="507" y="188">QTY B</text>
+                  </g>
+                </svg>
+                <div class="figure-legend">
+                  <span class="legend-item"><i class="legend-swatch" style="background:var(--figure-live)"></i>LIVE</span>
+                  <span class="legend-item"><i class="legend-swatch" style="background:var(--figure-wip)"></i>WIP</span>
+                  <span class="legend-item"><i class="legend-swatch" style="background:var(--figure-fail)"></i>FAIL</span>
+                  <span class="legend-item"><i class="legend-swatch" style="background:var(--figure-aux)"></i>AUX</span>
+                  <span class="legend-item"><i class="legend-swatch" style="background:var(--figure-qty-a)"></i>QTY A</span>
+                  <span class="legend-item"><i class="legend-swatch" style="background:var(--figure-qty-b)"></i>QTY B</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="section">
+              <div class="section-head"><span class="num">07</span><h2>LIGHT OVERLAY</h2><span class="note">DARK VARIANTS REQUIRED</span></div>
+              <div class="overlay-grid">
+                <div class="overlay-copy">
+                  <h3 class="prose-h">The overlay is light; the semantic colors must be darker.</h3>
+                  <p>A value that reads on the dark substrate does not automatically read on cream paper. Compare the status rows in the menu: action, status, danger, and link each need a light-surface text value.</p>
+                  <p class="prose-meta">CHROME INK <b data-pair="chrome-ink">—</b> · CHROME DANGER <b data-pair="chrome-danger">—</b> · CHROME STATUS <b data-pair="chrome-status">—</b></p>
+                </div>
+                <div class="menu" role="group" aria-label="Example light overlay menu">
+                  <div class="menu-head"><span>CONTEXT ACTIONS</span><span>MENU</span></div>
+                  <button class="menu-row"><span>OPEN CONTENT</span><span class="menu-key">↵</span></button>
+                  <button class="menu-row is-hover"><span>COPY LINK</span><span class="menu-key">C</span></button>
+                  <button class="menu-row is-selected"><span>PASTE</span><span class="menu-key">V</span></button>
+                  <div class="menu-sep"></div>
+                  <div class="menu-row menu-state"><span class="c-chrome-action">LIVE</span><span>GREEN / ACTION</span></div>
+                  <div class="menu-row menu-state"><span class="c-chrome-status">WIP</span><span>YELLOW / STATUS</span></div>
+                  <div class="menu-row menu-state"><span class="c-chrome-danger">ERROR</span><span>RED / FAIL</span></div>
+                  <div class="menu-row menu-state"><span class="c-chrome-link">LINK</span><span>BLUE / NAV</span></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="section">
+              <div class="section-head"><span class="num">08</span><h2>TERMINAL / CODE</h2><span class="note">TEXT ROLES / NOT MARKS</span></div>
+              <pre class="code"><code><span class="c-comment">// resolve a semantic role</span>
+<span class="c-keyword">const</span> role = <span class="c-string">"danger"</span>;
+<span class="c-keyword">if</span> (contrast(role) &lt; <span class="c-number">4.5</span>) {
+  <span class="c-error">throw</span> <span class="c-keyword">new</span> <span class="c-name">Error</span>(<span class="c-string">"low contrast"</span>);
+}</code></pre>
+            </section>
+
+            <footer class="sheet-foot">
+              <span>END OF SPECIMEN / <b data-theme-code>—</b></span>
+              <span>ONE LAYOUT · ONE THEME · SAME CUSTOM PALETTE</span>
+            </footer>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

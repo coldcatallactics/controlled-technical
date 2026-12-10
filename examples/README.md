@@ -10,6 +10,13 @@
 | surface-shape.png | Zero radius, hairline structure, the single hard offset shadow, and functional accents | `source/surface-shape.html` |
 | do-and-dont.png | Five paired correct and incorrect examples with short rationales | `source/do-and-dont.html` |
 
+The [palette workbench](palette-workbench/index.html) previews the single final
+CTD Harmonised One palette, Meet: warm body ink, a cream chrome overlay, and a
+neutral dark ground. The [catallactics homepage mockup](palette-workbench/site-mockup.html)
+applies the same final to the live site content. Reference pages cover
+[reading modes](palette-workbench/reading-modes.html) and
+[validation](palette-workbench/validation.html).
+
 Figures are 1280x800 PNGs rendered from HTML and CSS in `source/` using the
 repository tokens.
 

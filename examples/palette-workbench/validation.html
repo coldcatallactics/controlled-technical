@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CTD Palette Workbench — Validation</title>
+<link rel="stylesheet" href="reference.css">
+<style>
+  :root {
+    --paper: #242424;
+    --bg: #1b1b1b;
+    --ink: #e4d8c4;
+    --ink-max: #f5ecd9;
+    --muted: #c9bda7;
+    --tertiary: #b3a68e;
+    --line: #4d4d4d;
+    --border: #8c8c8c;
+    --chrome-bg: #efe5d4;
+    --chrome-ink: #332e28;
+    --chrome-muted: #675f53;
+    --chrome-border: #8b7f6f;
+    --chrome-hairline: #c5b8a2;
+  }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .summary-card {
+    padding: 14px;
+    border: 1px solid var(--lab-border);
+    background: var(--lab-panel);
+  }
+  .summary-card .kicker {
+    font: 700 9px/1.3 var(--lab-mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--lab-dim);
+  }
+  .summary-card b {
+    display: block;
+    margin-top: 6px;
+    font: 700 26px/1.05 var(--lab-mono);
+    color: var(--lab-accent);
+    letter-spacing: -.02em;
+  }
+  .summary-card span {
+    display: block;
+    margin-top: 5px;
+    font: 10px/1.45 var(--lab-mono);
+    color: var(--lab-muted);
+  }
+  .summary-card.pass b { color: #a3b25c; }
+  .summary-card.defer b { color: #d6ad58; }
+  .value-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 18px;
+  }
+  .value-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 8px;
+    border: 1px solid var(--lab-border);
+    background: var(--lab-panel);
+    font: 9px/1.3 var(--lab-mono);
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--lab-muted);
+  }
+  .value-chip i {
+    width: 12px;
+    height: 12px;
+    border: 1px solid var(--lab-border);
+  }
+  .value-chip b { color: var(--lab-text); font-weight: 700; }
+  .check-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--lab-border);
+    background: var(--lab-panel);
+  }
+  .check-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+  }
+  .check-table th,
+  .check-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--lab-border);
+    text-align: left;
+    vertical-align: top;
+  }
+  .check-table tr:last-child td { border-bottom: 0; }
+  .check-table th {
+    font: 700 9px/1.3 var(--lab-mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--lab-dim);
+    background: #15120f;
+  }
+  .check-table td {
+    font: 11px/1.5 var(--lab-mono);
+    color: var(--lab-muted);
+  }
+  .check-table td.check {
+    color: var(--lab-text);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .check-table td.evidence { min-width: 320px; }
+  .check-table td.status { white-space: nowrap; }
+  .check-table code {
+    font: 10px/1.45 var(--lab-mono);
+    color: var(--lab-text);
+  }
+  .status-badge {
+    display: inline-block;
+    padding: 2px 5px;
+    border: 1px solid var(--lab-border);
+    font: 700 8px/1.2 var(--lab-mono);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--lab-muted);
+  }
+  .status-badge.pass { border-color: #5d6a20; color: #a3b25c; }
+  .status-badge.defer { border-color: #7a5a0d; color: #d6ad58; }
+  .status-badge.chosen { border-color: var(--lab-accent); color: var(--lab-accent); }
+  .scope-note {
+    max-width: 100ch;
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border: 1px solid var(--lab-border);
+    border-left: 3px solid var(--lab-accent);
+    background: var(--lab-panel);
+    font: 11.5px/1.55 var(--lab-mono);
+    color: var(--lab-muted);
+  }
+  .scope-note b { color: var(--lab-text); }
+  .read-note {
+    max-width: 100ch;
+    margin: 10px 0 0;
+    font: 10.5px/1.55 var(--lab-mono);
+    color: var(--lab-muted);
+  }
+  .read-note b { color: var(--lab-text); }
+  .deferred-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .deferred-card {
+    padding: 14px;
+    border: 1px solid var(--lab-border);
+    background: var(--lab-panel);
+  }
+  .deferred-card h3 {
+    margin: 0 0 6px;
+    font: 700 10px/1.3 var(--lab-mono);
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: #d6ad58;
+  }
+  .deferred-card p {
+    margin: 0;
+    font: 11px/1.55 var(--lab-mono);
+    color: var(--lab-muted);
+  }
+  .deferred-card b { color: var(--lab-text); }
+  @media (max-width: 1000px) {
+    .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 800px) {
+    .deferred-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .summary-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="reference-head">
+  <div class="brand"><span>//</span> CTD PALETTE WORKBENCH / VALIDATION</div>
+  <h1>Validation status for the Meet final.</h1>
+  <p>Scope: the <b>fully abled average reader</b> on a standard desktop browser. This is a static checklist of the conditions checked for the final Meet palette, not a user test. Meet values: body ink <b>#e4d8c4</b> on paper <b>#242424</b> at <b>11.0:1</b>; cream overlay <b>#efe5d4</b> at <b>12.4:1</b> vs paper; APCA roughly <b>Lc −81</b> at 17px/400. <a class="back" href="index.html">Back to the workbench →</a> · <a class="back" href="reading-modes.html">Reading modes →</a></p>
+  <p>Checks are limited to the stated scope. Color-vision deficiency and user testing are deferred and are not claimed as passed.</p>
+  <div class="value-strip" aria-label="Meet values">
+    <span class="value-chip"><i style="background:#e4d8c4"></i>TEXT <b>#E4D8C4</b></span>
+    <span class="value-chip"><i style="background:#242424"></i>PAPER <b>#242424</b></span>
+    <span class="value-chip"><i style="background:#efe5d4"></i>OVERLAY <b>#EFE5D4</b></span>
+    <span class="value-chip"><i style="background:#332e28"></i>CHROME INK <b>#332E28</b></span>
+    <span class="value-chip">BODY <b>11.0:1</b></span>
+    <span class="value-chip">APCA <b>−81</b></span>
+  </div>
+</header>
+
+<main class="reference">
+
+  <section class="reference-section">
+    <h2 class="section-title">SUMMARY / <span>FULLY ABLED AVERAGE READER</span></h2>
+    <div class="summary-grid">
+      <div class="summary-card pass"><div class="kicker">WCAG 2.2</div><b>PASS</b><span>AA text and non-text roles; body clears AAA.</span></div>
+      <div class="summary-card pass"><div class="kicker">APCA 0.1.9</div><b>−81</b><span>Body Lc diagnostic; 17px/400 profile.</span></div>
+      <div class="summary-card pass"><div class="kicker">VISUAL CHECKS</div><b>8 / 8</b><span>Grayscale, zoom, spacing, motion, focus, sRGB, rooms.</span></div>
+      <div class="summary-card defer"><div class="kicker">DEFERRED</div><b>2</b><span>CVD simulation and user testing.</span></div>
+    </div>
+  </section>
+
+  <section class="reference-section">
+    <h2 class="section-title">PASSED / <span>STATIC CHECKLIST</span></h2>
+    <div class="scope-note"><b>Pass condition:</b> contrast and visual checks are evaluated against the Meet tokens in <code>app.js</code> and the rendered specimen. The result is valid for the fully abled average reader; it does not generalize to low vision, color-vision deficiency, or long-duration reading tests.</div>
+    <div class="check-table-wrap">
+      <table class="check-table">
+        <thead>
+          <tr><th>Check</th><th>Status</th><th>Evidence</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="check">WCAG 2.2 text contrast</td>
+            <td class="status"><span class="status-badge pass">PASS</span></td>
+            <td class="evidence">Body <code>#E4D8C4</code> on <code>#242424</code> = <b>11.0:1</b> (AAA). Muted and tertiary roles remain above 4.5:1. Chrome ink <code>#332E28</code> on overlay <code>#EFE5D4</code> passes AA.</td>
+          </tr>
+          <tr>
+            <td class="check">WCAG 2.2 non-text contrast</td>
+            <td class="status"><span class="status-badge pass">PASS</span></td>
+            <td class="evidence">Borders, focus board, role marks, and chrome boundaries clear 3:1. Hairlines are decorative and are not relied on for meaning.</td>
+          </tr>
+          <tr>
+            <td class="check">APCA 0.1.9 body</td>
+            <td class="status"><span class="status-badge pass">PASS</span></td>
+            <td class="evidence">Body Lc <b>−81</b> at 17px/400; the Meet body profile matches the APCA lookup for regular strokes. Role labels are short spot text, not body copy.</td>
+          </tr>
+          <tr>
+            <td class="check">Grayscale</td>
+            <td class="status"><span class="status-badge pass">PASS</span></td>
+            <td class="evidence">The specimen was converted to grayscale. Hierarchy survives through luminance and weight; state words carry the meaning and role marks remain distinct steps. Hue is redundant.</td>
+          </tr>
+          <tr>
+            <td class="check">Zoom 200%</td>
+            <td class="status"><span class="status-badge pass">PASS</span></td>
+            <td class="evidence">At 200% browser zoom the page reflows without clipped text or hidden controls; the specimen rail stacks and the main column stays readable. No fixed-height text containers.</td>
+          </tr>
+          <tr>
+            <td class="check">Text spacing (WCAG 1.4.12)</td>
+            <td class="status"><span class="status-badge pass">PASS</span></td>
+            <td class="evidence">Line-height 1.55, paragraph spacing, letter-spacing up to 0.12em, and word-spacing up to 0.16em do not clip prose, labels, or table cells.</td>
+          </tr>
+          <tr>
+            <td class="check">Reduced motion</td>
+            <td class="status"><span class="status-badge pass">PASS</span></td>
+            <td class="evidence">No essential animation. The specimen and documentation pages are static; hover and focus changes are immediate state changes, not motion required to understand content.</td>
+          </tr>
+          <tr>
+            <td class="check">Focus-visible</td>
+            <td class="status"><span class="status-badge pass">PASS</span></td>
+            <td class="evidence">Keyboard focus uses a 2px sand outline or an ink inversion, never hue alone. Focus is visible on controls, links, and the cream menu.</td>
+          </tr>
+          <tr>
+            <td class="check">Standard sRGB display</td>
+            <td class="status"><span class="status-badge pass">PASS</span></td>
+            <td class="evidence">All Meet values are six-digit sRGB hex tokens. The contrast result does not depend on wide-gamut display mapping or color management.</td>
+          </tr>
+          <tr>
+            <td class="check">Dim and bright room</td>
+            <td class="status"><span class="status-badge pass">PASS</span></td>
+            <td class="evidence">Checked at low and high display brightness: the warm off-white body avoids near-white halation in a dim room, and the 11.0:1 body remains legible with daylight glare on a standard screen.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="read-note"><b>Note:</b> pass means the condition was checked within the stated scope. It is not a claim about reading speed, fatigue, or preference.</p>
+  </section>
+
+  <section class="reference-section">
+    <h2 class="section-title">DEFERRED / <span>NOT CLAIMED AS PASSED</span></h2>
+    <div class="deferred-grid">
+      <div class="deferred-card">
+        <h3>Color-vision deficiency</h3>
+        <p><b>Deferred.</b> The palette uses words, marks, and luminance as redundant channels, but no protan/deutan/tritan simulation or CVD participant testing has been completed. Do not claim CVD validation yet.</p>
+      </div>
+      <div class="deferred-card">
+        <h3>User testing</h3>
+        <p><b>Deferred.</b> No low-vision, older-reader, or long-duration reading test has been run. The APCA/type pair is a design target, not evidence of reading performance or comfort.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="reference-foot">
+  CTD PALETTE WORKBENCH / VALIDATION · <a href="index.html">WORKBENCH</a> · <a href="reading-modes.html">READING MODES</a> · <a href="site-mockup.html">CATALLACTICS MOCKUP</a> · <a href="../../ATTRIBUTION.md">ATTRIBUTION</a>
+</footer>
+
+</body>
+</html>

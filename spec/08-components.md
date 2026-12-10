@@ -1,9 +1,10 @@
 # 08: Components
 
-**Status:** v1.0, settled
-**Version:** 1.0
+**Status:** v0.3, settled
+**Version:** 0.3
 **Scope:** structural descriptions of the CTD component set
-**Palette:** gruvbox (MIT/X11); see [ATTRIBUTION.md](../ATTRIBUTION.md).
+**Palette:** CTD Harmonised One / Meet; historical reference: gruvbox
+(MIT/X11); see [ATTRIBUTION.md](../ATTRIBUTION.md).
 **Foundation:** This chapter derives from
 [spec/00-philosophy.md](00-philosophy.md) (Overlay and Substrate); where this
 chapter is less general, that one governs.
@@ -37,7 +38,7 @@ The two chrome categories:
 - **Desktop-level overlay** (the desktop bar and launcher): light-soft, a
    legend about the whole desktop.
 - **Window-level edge** (tab strip, toolbar, URL bar, window edge): dark, the
-   board's own edge; sand `#c9b890` when active.
+   board's own edge; sand `#cbb98f` when active.
 
 A transient overlay (a context of overlay, not a third chrome category):
 
@@ -156,8 +157,8 @@ categories above).
 - CTD carries readout identity in short uppercase monospace word labels. Icon
    glyphs from the structural font can pair with tabular values in dense
    chrome, but the word label is present, never glyph + color alone.
-- CTD reserves semantic color for actual state only: urgent = red,
-   attention/in-progress = yellow.
+- CTD reserves semantic color for the defined roles: action = green,
+   status/in-progress = yellow, danger = red, links = blue.
 - CTD supports the four view states idle, active, focused, urgent;
    active/focused use fill inversion as selection (not module color), and
    are distinguished using paper/ink/rules rather than color alone.
@@ -176,15 +177,15 @@ non-color cue of the active window title in the desktop bar.
 
 **Anatomy.**
 - A 2px border on fully opaque windows.
-- Unfocused: muted `#7c6f64` (or neutral `#444444`).
-- Focused: warm sand `#c9b890`.
-- Urgent: red (`#9d0006` / `#cc241d`).
+- Unfocused: muted warm gray `#8b7f6f`.
+- Focused: warm sand `#cbb98f`.
+- Urgent: red `#e88379` on the dark substrate, `#9c3026` on light chrome.
 - No titlebars and no close buttons by default.
 
 **Rules.**
 - CTD renders a 2px border and keeps the window fully opaque.
-- CTD uses muted `#7c6f64` (or neutral `#444444`) when unfocused, warm sand
-   `#c9b890` when focused, and red when urgent.
+- CTD uses muted warm gray `#8b7f6f` when unfocused, warm sand `#cbb98f` when
+   focused, and red when urgent.
 - CTD pairs the sand active-window border with the non-color cue of the
    active window title in the desktop bar; focus is two-layered, not border
    color alone.
@@ -201,14 +202,14 @@ non-color cue of the active window title in the desktop bar.
 in-context legend for commands, values, and detail.
 
 **Anatomy.**
-- Light-soft paper background (`#f2e5bc`), brown hairline border (`#7c6f64`).
+- Light-soft chrome paper (`#efe5d4`), warm 1px border (`#8b7f6f`).
 - Monospace UPPERCASE section headers with letter-spacing 0.04em-0.08em.
 - Menu rows 28px; corner radius 0.
 
 **Rules.**
-- CTD uses a light-soft paper surface with a brown hairline border and casts
-   no shadow; overlays are separated by their material step and a 1px
-   hairline (see spec/05-surface-and-shape.md).
+- CTD uses a light-soft chrome paper surface with a warm 1px border and casts
+   no shadow; overlays are separated by their material step and a 1px hairline
+   (see spec/05-surface-and-shape.md).
 - CTD renders section headers in monospace uppercase with the specified
    letter-spacing.
 - CTD holds menu rows at 28px.

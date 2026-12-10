@@ -1,9 +1,10 @@
 # Decorative Banner
 
-**Status:** v1.2, settled
-**Version:** 1.2
+**Status:** v0.3, settled
+**Version:** 0.3
 **Scope:** the startup and showcase banner as a named decorative exception
-**Palette:** gruvbox (MIT/X11); see [ATTRIBUTION.md](../ATTRIBUTION.md).
+**Palette:** CTD Harmonised One / Meet; historical reference: gruvbox
+(MIT/X11); see [ATTRIBUTION.md](../ATTRIBUTION.md).
 
 ---
 
@@ -17,9 +18,9 @@ reports no value, and carries no control. Everywhere else the closed color
 language and the no-decoration rule still hold.
 
 Even as an exception, a banner stays inside the system. It uses only the
-gruvbox palette, keeps the geometry and spacing of the layout, and follows
-the same material rules as every other surface: flat, opaque, hard-edged, and
-free of blur, translucency, and decorative shadow.
+CTD Harmonised One palette, keeps the geometry and spacing of the layout, and
+follows the same material rules as every other surface: flat, opaque,
+hard-edged, and free of blur, translucency, and decorative shadow.
 
 ---
 
@@ -29,11 +30,11 @@ The field is a set of wavy hairlines drawn across the banner, one fine line
 below the next, reading like a topographic contour or an `"ASCII-like"`
 texture. The lines sit in the neutral ramp of the palette:
 
-- `#504945`
-- `#665c54`
-- `#7c6f64`
-- `#a89984`
-- `#d5c4a1`
+- `#383838`
+- `#4d4d4d`
+- `#666666`
+- `#b3a68e`
+- `#c9bda7`
 
 The field can be solid, with every line drawn without a break, or dashed, with
 the lines broken into short repeating strokes for an `"ASCII-like"` grain.
@@ -48,14 +49,14 @@ outside the neutral set.
 The wordmark is the banner's word, set in the monospace structural face
 (Ioskeley Mono, with monospace fallbacks) and treated in one of four ways:
 
-- **Solid ink.** The word is filled in ink `#ebdbb2` over the field.
+- **Solid ink.** The word is filled in ink `#e4d8c4` over the field.
 - **Flat tonal split.** The word is split across a single axis into two flat
   neutral tones, with a hard edge between them.
 - **Negative / knockout.** The word is carved out of the field as a void: the
   contour lines are masked away inside the letterforms, so the word reads as
   the background showing through.
 - **Two-color.** One hue runs to ink across a single axis, for example
-  gruvbox orange `#d65d0e` to ink `#ebdbb2`. This is the one two-stop
+  CTD orange `#d98e58` to ink `#e4d8c4`. This is the one two-stop
   transition the banner allows; it appears nowhere else in the element.
 
 ---
@@ -109,13 +110,13 @@ Dashed field alone (a quiet ASCII-like background):
 
 ## Constraints
 
-A banner draws only from the gruvbox palette, using the neutral ramp plus the
-ink value and the single accent hue of the two-color treatment. It is flat:
-there are no gradients except the single two-stop axis of the two-color
-wordmark. Edges are hard, corner radius is zero, and there is no shadow, blur,
-or translucency. No fabricated text appears anywhere on it. The wordmark stays
-word-labelled. Used as a background, the field stays quiet and never competes
-with the content in front of it.
+A banner draws only from the CTD Harmonised One palette, using the neutral
+ramp plus the ink value and the single accent hue of the two-color treatment.
+It is flat: there are no gradients except the single two-stop axis of the
+two-color wordmark. Edges are hard, corner radius is zero, and there is no
+shadow, blur, or translucency. No fabricated text appears anywhere on it. The
+wordmark stays word-labelled. Used as a background, the field stays quiet and
+never competes with the content in front of it.
 
 ---
 
@@ -124,7 +125,7 @@ with the content in front of it.
 **Do**
 
 - The banner is openly decorative, the single named exception in CTD.
-- Its colors come from the gruvbox palette and the neutral ramp.
+- Its colors come from the CTD Harmonised One palette and the neutral ramp.
 - CTD uses flat tonal steps, hairline contours, and hard edges here.
 - The field can run solid or dashed for an `"ASCII-like"` texture.
 - The wordmark stays word-labelled and is identity only.

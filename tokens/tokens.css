@@ -1,8 +1,11 @@
 /*
- * Controlled Technical Design: design tokens. Palette: gruvbox (MIT, © 2017 Pavel Pertsev). See ../ATTRIBUTION.md.
+ * Controlled Technical Design: design tokens. Version 0.3.0.
+ * Palette: CTD Harmonised One (Meet). Gruvbox (MIT, © 2017 Pavel Pertsev) is a historical reference only; see ../ATTRIBUTION.md.
  * Foundation: Overlay and Substrate: overlays are light; substrates and their edges are dark.
  *
  * Semantic tokens are dark-substrate values; light-soft chrome has its own primitive tokens.
+ * Accent text values are for text on the dark substrate; accent marks are the
+ * stronger non-text values used for rules, borders, and fills.
  */
 
 :root {
@@ -11,83 +14,127 @@
   /* ------------------------------------------------------------------------
    * Primitive: dark neutral ramp (dark, medium contrast)
    * ------------------------------------------------------------------------ */
-  --ct-bg0: #282828;       /* primary content background */
-  --ct-bg0-soft: #32302f;  /* raised surface / selected-tab surface */
-  --ct-bg1: #3c3836;
-  --ct-bg2: #504945;
-  --ct-bg3: #665c54;       /* border / hairline / muted rule */
-  --ct-bg4: #7c6f64;       /* muted border / secondary rule */
-  --ct-fg0: #fbf1c7;       /* max emphasis */
-  --ct-fg1: #ebdbb2;       /* primary foreground */
-  --ct-fg2: #d5c4a1;       /* secondary foreground */
-  --ct-fg3: #bdae93;
-  --ct-fg4: #a89984;       /* tertiary */
-  --ct-gray: #928374;      /* disabled / comments */
+  --ct-bg0: #1b1b1b;       /* primary content background */
+  --ct-bg0-soft: #242424;  /* raised surface / selected-tab surface */
+  --ct-bg1: #2d2d2d;
+  --ct-bg2: #383838;
+  --ct-bg3: #4d4d4d;       /* border / hairline / muted rule */
+  --ct-bg4: #8c8c8c;       /* muted border / secondary rule */
+  --ct-fg0: #f5ecd9;       /* max emphasis */
+  --ct-fg1: #e4d8c4;       /* primary foreground */
+  --ct-fg2: #c9bda7;       /* secondary foreground */
+  --ct-fg3: #b3a68e;
+  --ct-fg4: #8f8271;       /* tertiary */
+  --ct-gray: #8f8271;      /* disabled / comments */
 
   /* ------------------------------------------------------------------------
-   * Primitive: chromatic accents (dark values)
+   * Primitive: chromatic accents (text values for the dark substrate)
    * ------------------------------------------------------------------------ */
-  --ct-red: #cc241d;
-  --ct-green: #98971a;
-  --ct-yellow: #d79921;
-  --ct-blue: #458588;
-  --ct-purple: #b16286;
-  --ct-aqua: #689d6a;
-  --ct-orange: #d65d0e;
+  --ct-red: #e88379;
+  --ct-green: #a3b25c;
+  --ct-yellow: #d6ad58;
+  --ct-blue: #77a8c4;
+  --ct-purple: #c08aa6;
+  --ct-aqua: #72b59c;
+  --ct-orange: #d98e58;
 
   /* ------------------------------------------------------------------------
-   * Primitive: bright variants (dark mode; contrast on bg0 demands it)
+   * Primitive: legacy bright aliases (compatibility only; equal to the
+   * harmonised text accents)
    * ------------------------------------------------------------------------ */
-  --ct-red-bright: #fb4934;
-  --ct-green-bright: #b8bb26;
-  --ct-yellow-bright: #fabd2f;
-  --ct-blue-bright: #83a598;
-  --ct-purple-bright: #d3869b;
-  --ct-aqua-bright: #8ec07c;
-  --ct-orange-bright: #fe8019;
+  --ct-red-bright: #e88379;
+  --ct-green-bright: #a3b25c;
+  --ct-yellow-bright: #d6ad58;
+  --ct-blue-bright: #77a8c4;
+  --ct-purple-bright: #c08aa6;
+  --ct-aqua-bright: #72b59c;
+  --ct-orange-bright: #d98e58;
+
+  /* ------------------------------------------------------------------------
+   * Primitive: accent marks (non-text rules, borders, and fills)
+   * ------------------------------------------------------------------------ */
+  --ct-red-mark: #cf6257;
+  --ct-green-mark: #87964a;
+  --ct-yellow-mark: #b58e3f;
+  --ct-blue-mark: #5b8ba8;
+  --ct-purple-mark: #a8708c;
+  --ct-aqua-mark: #559a82;
+  --ct-orange-mark: #c1743c;
 
   /* ------------------------------------------------------------------------
    * Primitive: light-soft chrome palette (menus, tooltips, popups, bars, launcher)
    * ------------------------------------------------------------------------ */
-  --ct-chrome-bg: #f2e5bc;             /* paper */
-  --ct-chrome-bg1: #ebdbb2;            /* raised / hover */
-  --ct-chrome-bg2: #d5c4a1;
-  --ct-chrome-fg: #3c3836;             /* ink on paper */
-  --ct-chrome-muted: #665c54;
-  --ct-chrome-border: #7c6f64;         /* brown hairline / rule */
+  --ct-chrome-bg: #efe5d4;             /* paper */
+  --ct-chrome-bg1: #e5dac7;            /* raised / hover */
+  --ct-chrome-bg2: #d9cbb5;
+  --ct-chrome-fg: #332e28;             /* ink on paper */
+  --ct-chrome-muted: #675f53;
+  --ct-chrome-tertiary: #6b6254;
+  --ct-chrome-border: #8b7f6f;         /* brown hairline / rule */
+  --ct-chrome-hairline: #c5b8a2;
 
   /* ------------------------------------------------------------------------
    * Primitive: signature focus / window-border values (§2.7)
    * ------------------------------------------------------------------------ */
-  --ct-focus-sand: #c9b890;            /* focused border / primary focus marker */
-  --ct-focus-unfocused: #7c6f64;
-  --ct-focus-unfocused-neutral: #444444;
-  --ct-focus-urgent-light: #9d0006;
-  --ct-focus-urgent-dark: #cc241d;
+  --ct-focus-sand: #cbb98f;            /* focused border / primary focus marker */
+  --ct-focus-unfocused: #8b7f6f;
+  --ct-focus-urgent-light: #9c3026;
+  --ct-focus-urgent-dark: #e88379;
 
   /* ------------------------------------------------------------------------
    * Semantic: content-surface roles and controlled color contract
    * ------------------------------------------------------------------------ */
-  --ct-color-paper: #32302f;                            /* page / content surface background */
-  --ct-color-surround: #282828;                         /* body behind the frame; hover */
-  --ct-color-ink: #d5c4a1;                              /* text, borders, active nav */
-  --ct-color-muted: #a89984;                            /* secondary text, notes */
-  --ct-color-muted-2: #928374;                          /* tertiary */
-  --ct-color-line: #665c54;                             /* hairlines, dotted rules */
-  --ct-color-rule: #7c6f64;                             /* brown hairline / secondary rule */
+  --ct-color-paper: #242424;                            /* page / content surface background */
+  --ct-color-surround: #1b1b1b;                         /* body behind the frame; hover */
+  --ct-color-raised-1: #2d2d2d;                         /* raised surface / selected tab */
+  --ct-color-raised-2: #383838;                         /* nested / pressed surface */
+  --ct-color-ink-max: #f5ecd9;                          /* maximum emphasis */
+  --ct-color-ink: #e4d8c4;                              /* text, borders, active nav */
+  --ct-color-muted: #c9bda7;                            /* secondary text, notes */
+  --ct-color-muted-2: #b3a68e;                          /* tertiary */
+  --ct-color-tertiary: #b3a68e;                         /* tertiary alias */
+  --ct-color-disabled: #8f8271;                         /* disabled text / inert marks */
+  --ct-color-line: #4d4d4d;                             /* hairlines, dotted rules */
+  --ct-color-rule: #666666;                             /* secondary rule */
+  --ct-color-border: #8c8c8c;                           /* muted border */
 
   /* Functional roles */
-  --ct-color-link: #458588;                             /* blue: links / navigation */
-  --ct-color-action: #98971a;                           /* green: action / positive / live */
-  --ct-color-status: #d79921;                           /* yellow: status / in-progress / wip */
-  --ct-color-danger: #cc241d;                           /* red: fail / urgent / error */
-  --ct-color-focus-board: #c9b890;                         /* active window border only (sand) */
-  --ct-color-focus-element: #d5c4a1;                    /* in-surface focus/selection rule: ink on light overlays, fg2 on dark substrates */
+  --ct-color-link: #77a8c4;                             /* blue: links / navigation */
+  --ct-color-action: #a3b25c;                           /* green: action / positive / live */
+  --ct-color-status: #d6ad58;                           /* yellow: status / in-progress / wip */
+  --ct-color-danger: #e88379;                           /* red: fail / urgent / error */
+  --ct-color-focus-board: #cbb98f;                      /* active window border only (sand) */
+  --ct-color-focus-element: #e4d8c4;                    /* in-surface focus/selection rule: ink on light overlays, ink on dark substrates */
 
   /* Reserved accents: additional quantities / auxiliary constructions */
-  --ct-color-purple: #b16286;
-  --ct-color-aqua: #689d6a;
-  --ct-color-orange: #d65d0e;
+  --ct-color-purple: #c08aa6;
+  --ct-color-aqua: #72b59c;
+  --ct-color-orange: #d98e58;
+
+  /* Accent marks: non-text rules, borders, and fills */
+  --ct-color-link-mark: #5b8ba8;
+  --ct-color-action-mark: #87964a;
+  --ct-color-status-mark: #b58e3f;
+  --ct-color-danger-mark: #cf6257;
+  --ct-color-aqua-mark: #559a82;
+  --ct-color-purple-mark: #a8708c;
+  --ct-color-orange-mark: #c1743c;
+
+  /* Light-chrome semantic roles (text on chrome paper) */
+  --ct-color-chrome-link: #2a6482;
+  --ct-color-chrome-action: #5d6a20;
+  --ct-color-chrome-status: #7a5a0d;
+  --ct-color-chrome-danger: #9c3026;
+  --ct-color-chrome-aqua: #2c6b58;
+  --ct-color-chrome-purple: #7d4467;
+  --ct-color-chrome-orange: #8f5320;
+
+  /* Code roles */
+  --ct-color-code-keyword: #c08aa6;
+  --ct-color-code-string: #a3b25c;
+  --ct-color-code-number: #d6ad58;
+  --ct-color-code-name: #77a8c4;
+  --ct-color-code-error: #e88379;
 
   /* ------------------------------------------------------------------------
    * Type: two fixed roles plus the optional content role

@@ -1,14 +1,22 @@
 # Attribution
 
-## Color scheme
+## Active palette
 
-The color scheme used by this design is **gruvbox**, created by Pavel Pertsev
-(morhetz). It is licensed under the MIT/X11 license.
+The active palette is **CTD Harmonised One**, a custom CTD palette. It is
+defined by this specification and its token files; it is not a third-party
+theme.
+
+## Historical reference: gruvbox
+
+Earlier versions of this specification used **gruvbox**, created by Pavel
+Pertsev (morhetz), as the palette. Gruvbox is licensed under the MIT/X11
+license and remains a historical reference and inspiration for the
+warm-neutral direction; it is not the active palette.
 
 - Copyright (c) 2017 Pavel Pertsev
 - Upstream: https://github.com/morhetz/gruvbox
 
-### Full license notice
+### Full license notice (historical reference)
 
 The following is the complete MIT license notice for the gruvbox color scheme,
 reproduced verbatim:

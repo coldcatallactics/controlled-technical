@@ -14,11 +14,12 @@ my own personal vision.
 
 ---
 
-**Status:** v1.2, settled
-**Version:** 1.2
+**Status:** v0.3, settled
+**Version:** 0.3
 **Scope:** complete design system specification (philosophy, tokens,
 components, recognition)
-**Palette:** gruvbox (MIT/X11); see [ATTRIBUTION.md](ATTRIBUTION.md).
+**Palette:** CTD Harmonised One (gruvbox historical reference; see
+[ATTRIBUTION.md](ATTRIBUTION.md)).
 
 ---
 
@@ -43,11 +44,11 @@ interfaces that read as technical documents. It begins with the Overlay and
 Substrate foundation: every surface is classified as a light overlay or a
 dark substrate/edge, and that role fixes its material and behavior. On top of
 that it fixes a small, closed set of colors with defined semantic meaning, two
-type roles, and a hairline structural grammar, then governs how these combine
-into components. The result is an austere, information-dense, explicit surface
-engineered rather than decorative. CTD can be realized in any rendering
-technology; this specification defines the visual and behavioral contract, not a
-particular codebase.
+fixed type roles plus an optional content role, and a hairline structural
+grammar, then governs how these combine into components. The result is an
+austere, information-dense, explicit surface engineered rather than
+decorative. CTD can be realized in any rendering technology; this specification
+defines the visual and behavioral contract, not a particular codebase.
 
 ## Design principles
 
@@ -61,8 +62,8 @@ particular codebase.
 - **Flat and explicit.** No hidden affordances. Controls are word-labelled;
   state is visible; nothing relies on discovery.
 - **Functional colour only.** Color carries semantic state and never
-  decoration: urgent (red) and attention (yellow) only. There are no module
-  colors and no second focus hue.
+  decoration: link, action, status, and danger roles, each with one fixed
+  meaning. There are no module colors and no second focus hue.
 - **Hairline structure.** One-pixel solid borders and dotted rules define
   containers and sections. The single hard offset shadow is reserved for the
   content sheet.
@@ -70,7 +71,7 @@ particular codebase.
   paper-like overlays and legend, "printed legend on a dark board," expressed
   as the overlay/substrate axis above.
 - **Contrast budget.** Only one thing spends the most contrast at a time: one
-  active board and one active element. Fields spend least; color labels state.
+  active board and one active element. Fields spend least; color marks state.
 - **A system, not a theme.** These are rules for a family of surfaces, not a
   recoloring applied after the fact. Components derive from the same tokens and
   contract.
@@ -89,22 +90,28 @@ inactive tabs stay dark.*
 
 *Overlay and substrate: light chrome over a dark content sheet.*
 
+The [palette workbench](examples/palette-workbench/index.html) is the final CTD
+Harmonised One / Meet preview: the neutral `#242424` paper, `#e4d8c4` body ink,
+and `#efe5d4` chrome shown on one specimen. A
+[catallactics homepage mockup](examples/palette-workbench/site-mockup.html)
+applies the same final theme to the live site layout.
+
 ## Spec structure
 
 | File | Description |
 | --- | --- |
 | `README.md` | Front door: definition, foundation, status, principles, file index, and recognition. |
-| `ATTRIBUTION.md` | Credits for the gruvbox palette and the referenced (not redistributed) typefaces, with license notices. |
+| `ATTRIBUTION.md` | Credits for CTD Harmonised One, the gruvbox historical reference, and the referenced (not redistributed) typefaces, with license notices. |
 | `spec/00-philosophy.md` | Foundation: Overlay and Substrate premise, core statement, layer flow, four corollaries, normative contrast budget, and scope. |
 | `spec/01-overview.md` | Character, controlled-vocabulary metaphor, goals and non-goals. |
-| `spec/02-color.md` | Palette, semantic color roles, and the controlled color contract (state-only color; two-layer focus, not a focus hue). |
-| `spec/03-typography.md` | The two fixed type roles, the optional content role for academic-style papers and essays, stacks, sizes, weights, and measures. |
+| `spec/02-color.md` | CTD Harmonised One palette, semantic color roles, and the controlled color contract (state-only color; two-layer focus, not a focus hue). |
+| `spec/03-typography.md` | The two fixed type roles, the optional content role for academic-style papers and essays, stacks, sizes, weights, measures, and reading modes (17px/400 continuous prose). |
 | `spec/04-layout.md` | Grid, content frame, rail, status bar, geometry, spacing rhythm, and breakpoints. |
 | `spec/05-surface-and-shape.md` | Zero radius, hairline structure, the single sanctioned hard offset shadow, and functional accents. |
 | `spec/06-motion.md` | The single schematic easing curve, allowed structural transitions, durations, and reduced-motion behavior. |
 | `spec/07-iconography.md` | Where glyphs are permitted, word-labelled controls, and the ban on decorative icons. |
 | `spec/08-components.md` | Structural descriptions of frames, rails, bars, panels, buttons, tables, callouts, and figures. |
-| `spec/09-accessibility.md` | Two-layer focus indicators, semantic state, reduced motion, color-plus-label, and contrast. |
+| `spec/09-accessibility.md` | Two-layer focus indicators, semantic state, reduced motion, color-plus-label, contrast, and validation. |
 | `spec/10-do-and-dont.md` | Condensed guidance, rationale, and common failure modes. |
 | `spec/11-porting.md` | Porting to a new surface or theme: decision procedure, token wiring map, characteristics checklist, and naming. |
 | `spec/12-decorative-banner.md` | The banner as the single named decorative exception: contour field, wordmark treatments, background use, and examples. |
@@ -123,5 +130,6 @@ see [spec/12-decorative-banner.md](spec/12-decorative-banner.md).
 
 ## Attribution
 
-The color scheme is gruvbox by Pavel Pertsev (morhetz), licensed MIT/X11. Full
-notice and typeface credits: [ATTRIBUTION.md](ATTRIBUTION.md).
+The active palette is **CTD Harmonised One**, a custom CTD palette. Gruvbox by
+Pavel Pertsev (morhetz), licensed MIT/X11, remains the historical reference and
+inspiration. Full notice and typeface credits: [ATTRIBUTION.md](ATTRIBUTION.md).
