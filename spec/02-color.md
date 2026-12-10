@@ -1,7 +1,7 @@
 # CTD: Color Specification
 
-**Status:** v0.3, settled
-**Version:** 0.3
+**Status:** v0.4.1, settled
+**Version:** 0.4.1
 **Scope:** palette, semantic roles, controlled color contract, two-layer focus
 
 The color system is a closed vocabulary: one neutral dark ramp, one chromatic
@@ -40,11 +40,13 @@ This is the Overlay and Substrate principle defined in
 
 ---
 
-## 2. Dark neutral ramp
+## 2. Dark substrate ramp
 
-The dark neutral ramp is the structural material for content surfaces. The
-ground is neutral; warmth enters through the ink ramp and the accents. These
-are the primitive tones from which the content roles are resolved.
+The dark substrate ramp is the structural material for content surfaces. The
+ground is neutral; the ink ramp is warm by design. The lower ink steps are a
+warm taupe, not a gray; at small sizes tertiary can read warm-brown or olive,
+which is the warm-neutral character, not a chromatic role. These are the
+primitive tones from which the content roles are resolved.
 
 | Token | Hex | Role |
 | --- | --- | --- |
@@ -58,7 +60,7 @@ are the primitive tones from which the content roles are resolved.
 | `ink-max` | `#f5ecd9` | maximum emphasis |
 | `ink` | `#e4d8c4` | primary content text |
 | `muted` | `#c9bda7` | secondary text, notes |
-| `tertiary` | `#b3a68e` | tertiary labels and metadata |
+| `tertiary` | `#b4a591` | tertiary labels and metadata |
 | `disabled` | `#8f8271` | disabled text and inert marks |
 
 ---
@@ -155,7 +157,7 @@ in §2 and §3.
 | `ink-max` | `#f5ecd9` | - | maximum emphasis |
 | `ink` | `#e4d8c4` | - | text, borders, active navigation |
 | `muted` | `#c9bda7` | - | secondary text, notes |
-| `tertiary` | `#b3a68e` | - | tertiary labels and metadata |
+| `tertiary` | `#b4a591` | - | tertiary labels and metadata |
 | `disabled` | `#8f8271` | - | disabled text and inert marks |
 | `line` | `#4d4d4d` | - | hairlines, dotted rules |
 | `rule` | `#666666` | - | secondary rule; muted divider |
@@ -171,6 +173,13 @@ in §2 and §3.
 On the light-soft chrome the same roles resolve to the chrome role values in
 §4: state words use the chrome value, and rules or chips use that value at the
 chrome non-text requirement.
+
+### Placeholder text
+
+Placeholder text uses `tertiary` on the dark substrate and `chrome-tertiary`
+on light chrome. It is guidance, not inert UI, so it is never set in
+`disabled`. Placeholder text still meets the text-contrast requirement in
+[09-accessibility.md](09-accessibility.md).
 
 ---
 
@@ -212,6 +221,13 @@ surfaces step one rung toward that material's ink.
   [Two-layer focus and border states](#8-two-layer-focus-and-border-states).
 - Urgent and attention use semantic accent values, not tonal steps.
 - Gradients are not used; every step is flat and hard-edged.
+
+### State fills
+
+Hover uses `raised-1`. A pressed control uses `raised-2`. A selected row, tab,
+or cell uses local fill inversion plus a 2px rule in the surface's own ink; it
+is not a second tonal raise. Text on a hover or pressed fill still meets the
+text-contrast requirement.
 
 ---
 

@@ -14,8 +14,8 @@ my own personal vision.
 
 ---
 
-**Status:** v0.3, settled
-**Version:** 0.3
+**Status:** v0.4.1, settled
+**Version:** 0.4.1
 **Scope:** complete design system specification (philosophy, tokens,
 components, recognition)
 **Palette:** CTD Harmonised One (gruvbox historical reference; see

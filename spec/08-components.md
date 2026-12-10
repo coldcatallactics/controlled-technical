@@ -1,7 +1,7 @@
 # 08: Components
 
-**Status:** v0.3, settled
-**Version:** 0.3
+**Status:** v0.4.1, settled
+**Version:** 0.4.1
 **Scope:** structural descriptions of the CTD component set
 **Palette:** CTD Harmonised One / Meet; historical reference: gruvbox
 (MIT/X11); see [ATTRIBUTION.md](../ATTRIBUTION.md).
@@ -217,6 +217,24 @@ in-context legend for commands, values, and detail.
    no soft shadow.
 - CTD typically keeps labels word-labelled and uppercase; icon-only entries
    are not used in content surfaces and web surfaces.
+
+## Fields and placeholders
+
+**Purpose.** A field is a text entry point on a surface.
+
+**Anatomy.**
+- 1px border in `border`, ground in the surface paper, text in the surface
+   ink.
+- Focus uses the surface's in-surface treatment: fill inversion plus a 2px
+   rule in the surface's own ink.
+- Placeholder text uses `tertiary` on dark and `chrome-tertiary` on light
+   chrome, never `disabled`.
+
+**Rules.**
+- CTD treats a placeholder as guidance, not inert UI; it meets the
+   text-contrast requirement.
+- The field introduces no new hue.
+- Role color is not used for the field ground or focus ring.
 
 ## Buttons / links
 

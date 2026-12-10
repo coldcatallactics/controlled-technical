@@ -1,7 +1,7 @@
 # 09: Accessibility
 
-**Status:** v0.3, settled
-**Version:** 0.3
+**Status:** v0.4.1, settled
+**Version:** 0.4.1
 **Scope:** focus, semantic state, motion, color-plus-label, contrast, and
 validation requirements
 **Palette:** CTD Harmonised One; see [ATTRIBUTION.md](../ATTRIBUTION.md).
@@ -101,12 +101,15 @@ contrast in both of their defined surfaces.
 - Dark content surfaces use paper `#242424` with ink `#e4d8c4` as the
   primary text pairing (11.0:1; 12.2:1 on surround `#1b1b1b`). Secondary and
   lower-emphasis foregrounds step down through muted `#c9bda7` (8.4:1),
-  tertiary `#b3a68e` (6.5:1), and disabled `#8f8271` (4.1:1, inactive UI).
+  tertiary `#b4a591` (6.5:1), and disabled `#8f8271` (4.1:1, inactive UI).
   Hairlines use line `#4d4d4d` and rule `#666666`; control borders use
   `#8c8c8c` (4.6:1).
 - Light-soft chrome uses `#efe5d4` with ink `#332e28` as the primary text
   pairing (10.8:1), muted `#675f53` for secondary text (5.0:1), tertiary
   `#6b6254` (4.8:1), and border `#8b7f6f` (3.1:1).
+- Placeholder text is guidance, not disabled text: tertiary `#b4a591` on dark
+  content (6.5:1) and chrome-tertiary `#6b6254` on light chrome (4.8:1) both
+  meet the text-contrast requirement.
 - The accent set is readable as text on paper: link `#77a8c4` (6.0:1),
   action `#a3b25c` (6.7:1), status `#d6ad58` (7.4:1), danger `#e88379`
   (5.9:1), aqua `#72b59c` (6.5:1), purple `#c08aa6` (5.5:1), and orange

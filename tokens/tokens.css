@@ -1,5 +1,5 @@
 /*
- * Controlled Technical Design: design tokens. Version 0.3.0.
+ * Controlled Technical Design: design tokens. Version 0.4.1.
  * Palette: CTD Harmonised One (Meet). Gruvbox (MIT, © 2017 Pavel Pertsev) is a historical reference only; see ../ATTRIBUTION.md.
  * Foundation: Overlay and Substrate: overlays are light; substrates and their edges are dark.
  *
@@ -23,8 +23,8 @@
   --ct-fg0: #f5ecd9;       /* max emphasis */
   --ct-fg1: #e4d8c4;       /* primary foreground */
   --ct-fg2: #c9bda7;       /* secondary foreground */
-  --ct-fg3: #b3a68e;
-  --ct-fg4: #8f8271;       /* tertiary */
+  --ct-fg3: #b4a591;
+  --ct-fg4: #8f8271;       /* disabled / inert marks */
   --ct-gray: #8f8271;      /* disabled / comments */
 
   /* ------------------------------------------------------------------------
@@ -91,8 +91,8 @@
   --ct-color-ink-max: #f5ecd9;                          /* maximum emphasis */
   --ct-color-ink: #e4d8c4;                              /* text, borders, active nav */
   --ct-color-muted: #c9bda7;                            /* secondary text, notes */
-  --ct-color-muted-2: #b3a68e;                          /* tertiary */
-  --ct-color-tertiary: #b3a68e;                         /* tertiary alias */
+  --ct-color-muted-2: #b4a591;                          /* tertiary */
+  --ct-color-tertiary: #b4a591;                         /* tertiary alias */
   --ct-color-disabled: #8f8271;                         /* disabled text / inert marks */
   --ct-color-line: #4d4d4d;                             /* hairlines, dotted rules */
   --ct-color-rule: #666666;                             /* secondary rule */

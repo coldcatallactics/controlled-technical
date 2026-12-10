@@ -1,7 +1,7 @@
 # 04: Layout & Geometry
 
-**Status:** v0.3, settled
-**Version:** 0.3
+**Status:** v0.4.1, settled
+**Version:** 0.4.1
 **Scope:** grid composition, content frame, rail, desktop bar, window
   geometry, spacing rhythm, breakpoints
 **Palette:** CTD Harmonised One / Meet; historical reference: gruvbox

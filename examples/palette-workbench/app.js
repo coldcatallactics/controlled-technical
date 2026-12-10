@@ -27,7 +27,7 @@ const MEET = {
     ink: '#e4d8c4',
     inkMax: '#f5ecd9',
     muted: '#c9bda7',
-    tertiary: '#b3a68e',
+    tertiary: '#b4a591',
     disabled: '#8f8271',
 
     focusBoard: '#cbb98f',

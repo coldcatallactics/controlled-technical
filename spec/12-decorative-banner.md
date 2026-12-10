@@ -1,7 +1,7 @@
 # Decorative Banner
 
-**Status:** v0.3, settled
-**Version:** 0.3
+**Status:** v0.4.1, settled
+**Version:** 0.4.1
 **Scope:** the startup and showcase banner as a named decorative exception
 **Palette:** CTD Harmonised One / Meet; historical reference: gruvbox
 (MIT/X11); see [ATTRIBUTION.md](../ATTRIBUTION.md).
@@ -33,7 +33,7 @@ texture. The lines sit in the neutral ramp of the palette:
 - `#383838`
 - `#4d4d4d`
 - `#666666`
-- `#b3a68e`
+- `#b4a591`
 - `#c9bda7`
 
 The field can be solid, with every line drawn without a break, or dashed, with

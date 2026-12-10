@@ -85,7 +85,7 @@ question about that surface, not about the application that hosts it.
 | Overlay secondary / tertiary | `--ct-chrome-muted`, `--ct-chrome-tertiary` | `#675f53`, `#6b6254` |
 | Substrate ground / paper | `--ct-bg0`, `--ct-bg0-soft` | ground `#1b1b1b`, paper `#242424` |
 | Substrate raise steps | `--ct-bg1`, `--ct-bg2` | `#2d2d2d` → `#383838` |
-| Substrate ink / max / muted / tertiary / disabled | `--ct-fg1`, `--ct-fg0`, `--ct-fg2`, `--ct-fg3`, `--ct-gray` | `#e4d8c4`, `#f5ecd9`, `#c9bda7`, `#b3a68e`, `#8f8271` |
+| Substrate ink / max / muted / tertiary / disabled | `--ct-fg1`, `--ct-fg0`, `--ct-fg2`, `--ct-fg3`, `--ct-gray` | `#e4d8c4`, `#f5ecd9`, `#c9bda7`, `#b4a591`, `#8f8271` |
 | Structural line / rule / control border | `--ct-color-line`, `--ct-color-rule`, `--ct-color-border` | `#4d4d4d`, `#666666`, `#8c8c8c` |
 | Role text / role mark | `--ct-color-link` / `--ct-color-link-mark`, `--ct-color-danger` / `--ct-color-danger-mark`, … | readable text value / darker mark value from the accent table below |
 | Chrome role words | `--ct-color-chrome-{role}` | link `#2a6482`, action `#5d6a20`, status `#7a5a0d`, danger `#9c3026`, aqua `#2c6b58`, purple `#7d4467`, orange `#8f5320` |

@@ -1,7 +1,7 @@
 # 05: Surface, Shape & Elevation
 
-**Status:** v0.3, settled
-**Version:** 0.3
+**Status:** v0.4.1, settled
+**Version:** 0.4.1
 **Scope:** corner radius, prohibited effects, hairline structure, single
 elevation, buttons, functional accents
 **Palette:** CTD Harmonised One / Meet; historical reference: gruvbox
