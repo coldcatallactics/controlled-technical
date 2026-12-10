@@ -1,7 +1,7 @@
 # 04: Layout & Geometry
 
-**Status:** v0.4.1, settled
-**Version:** 0.4.1
+**Status:** v0.4.2, settled
+**Version:** 0.4.2
 **Scope:** grid composition, content frame, rail, desktop bar, window
   geometry, spacing rhythm, breakpoints
 **Palette:** CTD Harmonised One / Meet; historical reference: gruvbox
@@ -27,7 +27,7 @@ sheet; chrome is docked; density is intentional.
 
 ```
 +--------------------------------------------------------------+  <- viewport
-|  DESKTOP BAR (docked top, 28px outer / 24px content)         |
+|  DESKTOP BAR (docked top, 26px outer / 24px content)         |
 |  [VIEWS] [active][focused]  |   WINDOW TITLE   | STATUS READOUTS (application-defined) |
 +----------------------------+-----------------------------------+
 | RAIL (260px)               | MAIN SHEET (minmax(0,1fr))        |
@@ -113,11 +113,12 @@ Substrate rule in `spec/00-philosophy.md`.
 
 - The desktop bar is top-docked at the upper edge; it is not embedded in the
   scrolling content surface.
-- Height is driven by a **28px bar** with a **24px content area**; both figures
-  are preserved: 28px outer, 24px content.
+- Height is driven by a **26px bar** with a **24px content area**: a 1px frame
+  on the top and bottom edges around the content.
 - Bar padding is `8px`; gaps between modules are `12px`; menu rows are `28px`.
 - View cells are `24px × 24px`.
-- The 3px desktop-bar border from `spec/05-surface-and-shape.md` applies.
+- The 1px desktop-bar frame from `spec/05-surface-and-shape.md` applies on all
+  four sides.
 
 ### Clusters
 
@@ -194,7 +195,7 @@ Spacing is compact and deliberate.
 
 - The shell collapses to one column at `820px`.
 - Components reflow at `560px`.
-- The fixed 28px/24px status-bar geometry is preserved across breakpoints,
+- The fixed 26px/24px status-bar geometry is preserved across breakpoints,
   reflowing cluster contents rather than resizing the bar.
 
 ---

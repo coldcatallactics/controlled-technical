@@ -1,7 +1,7 @@
 # 05: Surface, Shape & Elevation
 
-**Status:** v0.4.1, settled
-**Version:** 0.4.1
+**Status:** v0.4.2, settled
+**Version:** 0.4.2
 **Scope:** corner radius, prohibited effects, hairline structure, single
 elevation, buttons, functional accents
 **Palette:** CTD Harmonised One / Meet; historical reference: gruvbox
@@ -46,14 +46,14 @@ Structure is built from lines of fixed weight. Each weight has one job.
 
 | Structure | Value | Application |
 | --- | --- | --- |
-| Container border | `1px solid` | Defines containers, frames, panels, sheets. |
+| Container border | `1px solid` | Defines containers, frames, panels, sheets, and the desktop bar. |
 | Section rule | `1px dotted` | Divides sections; tree connectors. |
 | Window border | `2px solid` | Window outline (focus state by color). |
-| Status-bar border | `3px` | Docked status bar edge. |
 
-- `1px solid` borders define containers and `1px dotted` rules divide sections.
-- Window borders use `2px` and the status-bar border uses `3px`, with the
-  values in `spec/04-layout.md` and `spec/08-components.md`.
+- `1px solid` borders define containers, frames, panels, sheets, and the
+  desktop bar; `1px dotted` rules divide sections.
+- Window borders use `2px`, with the values in `spec/04-layout.md` and
+  `spec/08-components.md`.
 - Heavier borders are not substituted for emphasis; color, weight, or a
   functional left rule is used instead.
 
@@ -131,8 +131,8 @@ Accent color is applied as structure, not as a filled background.
 
 **Do**
 - force radius to zero everywhere except a circular graphic
-- build structure from 1px solid / 1px dotted rules, 2px window borders,
-  3px status-bar border
+- build structure from 1px solid / 1px dotted rules and 2px window borders,
+  with the desktop bar framed in 1px solid on all four sides
 - separate overlays by material step + hairline; reserve the one flat
   hard-offset shadow for the content sheet
 - keep buttons word-labelled, mono, uppercase, hairline-bordered

@@ -1,7 +1,7 @@
 # CTD: Color Specification
 
-**Status:** v0.4.1, settled
-**Version:** 0.4.1
+**Status:** v0.4.2, settled
+**Version:** 0.4.2
 **Scope:** palette, semantic roles, controlled color contract, two-layer focus
 
 The color system is a closed vocabulary: one neutral dark ramp, one chromatic

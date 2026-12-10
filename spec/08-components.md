@@ -1,7 +1,7 @@
 # 08: Components
 
-**Status:** v0.4.1, settled
-**Version:** 0.4.1
+**Status:** v0.4.2, settled
+**Version:** 0.4.2
 **Scope:** structural descriptions of the CTD component set
 **Palette:** CTD Harmonised One / Meet; historical reference: gruvbox
 (MIT/X11); see [ATTRIBUTION.md](../ATTRIBUTION.md).
@@ -135,8 +135,8 @@ as light-soft chrome. It is a desktop-level overlay (see the chrome
 categories above).
 
 **Anatomy.**
-- Top-docked at the upper edge; height driven by a 28px bar with a 24px
-   content area and a 3px bar border.
+- Top-docked at the upper edge; height driven by a 26px bar with a 24px
+   content area and a 1px frame on all four sides.
 - Left cluster: views (view cells 24×24px).
 - Center: the window title, with generous side margins; this is the
    non-color cue for the active window.
@@ -166,8 +166,8 @@ categories above).
    second sand or accent treatment.
 - CTD centers the window title with generous side margins so it reads
    independently of the flanking clusters.
-- CTD typically holds view cells at 24×24px, menu/bar rows at 28px, bar
-   padding at 8px, and module gaps at 12px.
+- CTD typically holds view cells at 24×24px, bar rows at 26px, menu rows at
+   28px, bar padding at 8px, and module gaps at 12px.
 
 ## Window borders
 

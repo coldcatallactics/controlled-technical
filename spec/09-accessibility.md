@@ -1,7 +1,7 @@
 # 09: Accessibility
 
-**Status:** v0.4.1, settled
-**Version:** 0.4.1
+**Status:** v0.4.2, settled
+**Version:** 0.4.2
 **Scope:** focus, semantic state, motion, color-plus-label, contrast, and
 validation requirements
 **Palette:** CTD Harmonised One; see [ATTRIBUTION.md](../ATTRIBUTION.md).

@@ -19,9 +19,9 @@
 
     /* ---- Light overlay: desktop bar docked at the top edge ---- */
     .statusbar {
-      position: absolute; left: 0; top: 0; width: 1280px; height: 28px;
+      position: absolute; left: 0; top: 0; width: 1280px; height: 26px;
       background: var(--ct-chrome-bg);
-      border-bottom: 3px solid var(--ct-chrome-border);
+      border: 1px solid var(--ct-chrome-border);
       display: flex; align-items: center;
       padding: 0 var(--ct-space-4);
     }
@@ -204,9 +204,9 @@
     </div>
 
     <!-- bar geometry callouts -->
-    <div class="lead" style="left:78px; top:28px; height:15px;"></div>
-    <div class="note" style="left:70px; top:45px;"><b>28px bar</b> · 24px content · 3px edge</div>
-    <div class="lead" style="left:1195px; top:28px; height:15px;"></div>
+    <div class="lead" style="left:78px; top:26px; height:15px;"></div>
+    <div class="note" style="left:70px; top:45px;"><b>26px bar</b> · 24px content · 1px frame</div>
+    <div class="lead" style="left:1195px; top:26px; height:15px;"></div>
     <div class="note" style="left:940px; top:45px;">module gap <b>--ct-space-6 = 12px</b></div>
 
     <!-- width and track dimensions -->
@@ -250,7 +250,7 @@
               <tr><td>Rail track</td><td>260px</td><td class="muted">fixed</td></tr>
               <tr><td>Main track</td><td>minmax(0,1fr)</td><td class="muted">shrink</td></tr>
               <tr><td>Module gap</td><td>--ct-space-6</td><td class="muted">12px</td></tr>
-              <tr><td>Desktop bar</td><td>28 / 24px</td><td class="muted">outer / content</td></tr>
+              <tr><td>Desktop bar</td><td>26 / 24px</td><td class="muted">outer / content</td></tr>
               <tr><td>View cell</td><td>--ct-space-9</td><td class="muted">24px</td></tr>
             </tbody>
           </table>

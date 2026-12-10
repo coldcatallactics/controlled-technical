@@ -1,7 +1,7 @@
 # 07: Iconography
 
-**Status:** v0.4.1, settled
-**Version:** 0.4.1
+**Status:** v0.4.2, settled
+**Version:** 0.4.2
 **Scope:** glyphs in system chrome, word-labelled controls, ban on
 decorative icons
 **Palette:** CTD Harmonised One / Meet; historical reference: gruvbox

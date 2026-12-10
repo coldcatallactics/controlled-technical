@@ -1,7 +1,7 @@
 # Decorative Banner
 
-**Status:** v0.4.1, settled
-**Version:** 0.4.1
+**Status:** v0.4.2, settled
+**Version:** 0.4.2
 **Scope:** the startup and showcase banner as a named decorative exception
 **Palette:** CTD Harmonised One / Meet; historical reference: gruvbox
 (MIT/X11); see [ATTRIBUTION.md](../ATTRIBUTION.md).

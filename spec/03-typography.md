@@ -1,7 +1,7 @@
 # CTD: Typography Specification
 
-**Status:** v0.4.1, settled
-**Version:** 0.4.1
+**Status:** v0.4.2, settled
+**Version:** 0.4.2
 **Scope:** type roles, stacks, type scale, treatments, measures, reading
 modes, delivery
 **Palette:** CTD Harmonised One; see [ATTRIBUTION.md](../ATTRIBUTION.md).

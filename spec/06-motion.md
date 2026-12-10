@@ -1,7 +1,7 @@
 # 06: Motion
 
-**Status:** v0.4.1, settled
-**Version:** 0.4.1
+**Status:** v0.4.2, settled
+**Version:** 0.4.2
 **Scope:** easing curves, allowed transitions, durations, global and
 reduced-motion behavior
 **Palette:** CTD Harmonised One / Meet; historical reference: gruvbox
